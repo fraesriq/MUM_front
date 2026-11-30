@@ -9,7 +9,7 @@ import GrillaEspecies from '../components/catalogo/GrillaEspecies';
 
 /** Listado de una categoría: /aves, /fauna, /flora (RF03). */
 export default function Categoria({ categoria }) {
-  const { especies } = useDatos();
+  const { especies, territorio } = useDatos();
   const info = CATEGORIAS[categoria];
   const [consulta, setConsulta] = useState('');
   useDocumentTitle(info?.nombre);
@@ -22,7 +22,7 @@ export default function Categoria({ categoria }) {
 
   return (
     <div className="container pb-5">
-      <BandaTitulo titulo={info.nombre} texto={`${info.texto} ${delaCategoria.length} fichas.`} color={info.banda}>
+      <BandaTitulo titulo={info.nombre} texto={`${info.texto} ${delaCategoria.length} fichas.`} color={info.banda} foto={territorio.imagenes?.bandas?.[categoria]}>
         <input
           type="search"
           className="form-control rounded-pill w-auto"

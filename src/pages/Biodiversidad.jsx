@@ -8,12 +8,13 @@ import { CATEGORIAS } from '../utils/categorias';
 /** Hub del catálogo (RF03). */
 export default function Biodiversidad() {
   const { territorio, especies } = useDatos();
+  const foto = territorio.imagenes?.bandas?.biodiversidad;
   useDocumentTitle('Biodiversidad');
   const cuenta = (c) => especies.filter((e) => e.categoria === c).length;
 
   return (
     <div className="container pb-5">
-      <BandaTitulo titulo="Biodiversidad" texto={`Aves, otra fauna y flora del ${territorio.territorio ?? 'humedal'}.`} />
+      <BandaTitulo titulo="Biodiversidad" texto={`Aves, otra fauna y flora del ${territorio.territorio ?? 'humedal'}.`} foto={foto} />
       <div className="row g-3">
         {Object.values(CATEGORIAS).map((c) => (
           <div className="col-md-4" key={c.clave}>

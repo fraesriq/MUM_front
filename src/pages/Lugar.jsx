@@ -9,6 +9,9 @@ import EnlaceCopiable from '../components/ui/EnlaceCopiable';
 import ImagenFicha from '../components/ui/ImagenFicha';
 import Insignia from '../components/ui/Insignia';
 import VolverA from '../components/ui/VolverA';
+import Cargando from '../components/ui/Cargando';
+import useDetalle from '../hooks/useDetalle';
+import { modoDatos } from '../services/api';
 import NoEncontrada from './NoEncontrada';
 
 const PESTANAS = [
@@ -21,12 +24,14 @@ const PESTANAS = [
 /** Ficha de lugar (RF04, RF05). Sin ubicación confirmada no se inventa nada (RN03). */
 export default function Lugar() {
   const { id } = useParams();
-  const { lugares, especies } = useDatos();
+  const { lugares, especies, territorio } = useDatos();
   const [pestana, setPestana] = useState('info');
   const idx = lugares.findIndex((l) => l.id === id);
-  const lugar = lugares[idx];
+  const { ficha: lugar, cargando, error, noDisponible } = useDetalle('lugar', lugares[idx]);
   useDocumentTitle(lugar?.nombre);
-  if (!lugar) return <NoEncontrada />;
+  if (idx < 0 || noDisponible) return <NoEncontrada />;
+  // Con la API no hay plano ilustrado por sector: esa pestaña solo aparece si existe (RN03).
+  const pestanas = PESTANAS.filter(([c]) => c !== 'plano' || lugar.plano || modoDatos !== 'api');
 
   const anterior = lugares[idx - 1];
   const siguiente = lugares[idx + 1];
@@ -36,12 +41,12 @@ export default function Lugar() {
   return (
     <div className="container pb-5">
       <VolverA to="/lugares">Volver a lugares</VolverA>
-      <BandaTitulo titulo={lugar.nombre} texto={`Lugar ${idx + 1} de ${lugares.length}`} color="celeste">
+      <BandaTitulo titulo={lugar.nombre} texto={`Lugar ${idx + 1} de ${lugares.length}`} color="celeste" foto={lugar.fotos?.[0] ?? territorio.imagenes?.bandas?.lugares}>
         <Insignia estado={lugar.estado} />
       </BandaTitulo>
 
       <div className="mum-tabs" role="tablist" aria-label="Secciones del lugar">
-        {PESTANAS.map(([clave, etiqueta]) => (
+        {pestanas.map(([clave, etiqueta]) => (
           <button key={clave} type="button" role="tab" aria-selected={pestana === clave} onClick={() => setPestana(clave)}>
             {etiqueta}
           </button>
@@ -51,7 +56,9 @@ export default function Lugar() {
       <div className="py-4" role="tabpanel">
         {pestana === 'info' && (
           <>
-            {lugar.descripcion ? <p>{lugar.descripcion}</p> : <EstadoVacio titulo="Descripción pendiente de la contraparte." />}
+            {cargando && !lugar.descripcion && <Cargando />}
+            {error && <p className="small text-muted">No se pudo cargar el detalle completo.</p>}
+            {lugar.descripcion ? <p>{lugar.descripcion}</p> : cargando ? null : <EstadoVacio titulo="Descripción pendiente de la contraparte." />}
             {relacionadas.length > 0 && (
               <>
                 <h2 className="h6">Especies que se pueden ver aquí</h2>
