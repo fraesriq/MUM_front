@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
+<<<<<<< HEAD
 import { CATEGORIAS, rutaEspecie } from '../utils/categorias';
 import VideoPlayer from '../components/media/VideoPlayer';
 import TarjetaAcceso from '../components/ui/TarjetaAcceso';
@@ -14,6 +15,12 @@ import BloqueVisita from '../components/inicio/BloqueVisita';
 import BandaApp from '../components/inicio/BandaApp';
 import BloqueEditorial from '../components/inicio/BloqueEditorial';
 import FranjaTransparencia from '../components/inicio/FranjaTransparencia';
+=======
+import { rutaEspecie, rutaLugar } from '../utils/categorias';
+import VideoPlayer from '../components/media/VideoPlayer';
+import TarjetaAcceso from '../components/ui/TarjetaAcceso';
+import GaleriaExpansion from '../components/ui/GaleriaExpansion';
+>>>>>>> f6d09d9218d2bc77889274fa3ace076d4036a0ba
 
 /** Portada (RF01). Cada bloque se oculta solo si no tiene datos (RNF08, RF10). */
 export default function Inicio() {
@@ -90,6 +97,7 @@ export default function Inicio() {
           <Revelar as="section" aria-labelledby="destacadas-titulo">
             <h2 id="destacadas-titulo" className="h2">Especies destacadas</h2>
             <p className="text-muted">Una muestra del catálogo.</p>
+<<<<<<< HEAD
             <CarruselHorizontal etiqueta="Especies destacadas">
               {destacadas.map((e) => (
                 <Link key={e.id} to={rutaEspecie(e)} className="text-decoration-none">
@@ -100,6 +108,19 @@ export default function Inicio() {
               ))}
             </CarruselHorizontal>
           </Revelar>
+=======
+            <GaleriaExpansion
+              etiqueta="Galería de especies destacadas"
+              items={destacadas.map((especie) => ({
+                id: especie.id,
+                foto: especie.foto,
+                categoria: especie.categoria,
+                alt: especie.nombreComun,
+                to: rutaEspecie(especie),
+              }))}
+            />
+          </section>
+>>>>>>> f6d09d9218d2bc77889274fa3ace076d4036a0ba
         )}
 
         {contenidos?.inicio?.length > 0 && <Revelar><BloqueEditorial bloques={contenidos.inicio} /></Revelar>}

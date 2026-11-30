@@ -116,6 +116,7 @@ img { max-width: 100%; }
 .btn-primary:hover, .btn-primary:focus-visible, .btn-primary:active { background-color: var(--mum-turquesa); border-color: var(--mum-turquesa); color: var(--mum-marino); }
 .btn-outline-primary { color: var(--mum-marino); border-color: var(--mum-marino); background-color: transparent; }
 .btn-outline-primary:hover, .btn-outline-primary:active { background-color: var(--mum-marino); color: #fff; }
+<<<<<<< HEAD
 @media (max-width: 575.98px) { .mum-blob { width: 300px; height: 260px; right: -110px; } .mum-blob--2 { display: none; } }
 
 /* ---------- Portada profesional ---------- */
@@ -164,3 +165,9 @@ img { max-width: 100%; }
 .mum-foto-portada .mum-imagen { border-radius: 2rem !important; }
 .mum-foto-portada .mum-imagen img { object-fit: cover; }
 .mum-video__texto { background: rgba(10, 25, 66, 0.72); font-size: 0.85rem; }
+=======
+@media (max-width: 575.98px) {
+  .mum-blob { width: 300px; height: 260px; right: -110px; }
+  .mum-blob--2 { display: none; }
+}
+>>>>>>> f6d09d9218d2bc77889274fa3ace076d4036a0ba
