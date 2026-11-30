@@ -1,32 +1,46 @@
 import { Link } from 'react-router-dom';
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
-import { rutaEspecie, rutaLugar, CATEGORIAS } from '../utils/categorias';
+import { CATEGORIAS, rutaEspecie } from '../utils/categorias';
 import VideoPlayer from '../components/media/VideoPlayer';
 import TarjetaAcceso from '../components/ui/TarjetaAcceso';
 import CarruselHorizontal from '../components/ui/CarruselHorizontal';
 import ImagenFicha from '../components/ui/ImagenFicha';
+import Revelar from '../components/inicio/Revelar';
+import SeccionSobre from '../components/inicio/SeccionSobre';
+import BloqueRecorrido from '../components/inicio/BloqueRecorrido';
+import MosaicoGaleria from '../components/inicio/MosaicoGaleria';
+import BloqueVisita from '../components/inicio/BloqueVisita';
+import BandaApp from '../components/inicio/BandaApp';
+import BloqueEditorial from '../components/inicio/BloqueEditorial';
+import FranjaTransparencia from '../components/inicio/FranjaTransparencia';
 
-/** Portada (RF01). Presenta el museo, el territorio y los accesos principales. */
+/** Portada (RF01). Cada bloque se oculta solo si no tiene datos (RNF08, RF10). */
 export default function Inicio() {
-  const { territorio, especies, lugares, galeria, app } = useDatos();
+  const { territorio, especies, lugares, galeria, visita, app, contenidos } = useDatos();
+  const portada = territorio.imagenes?.portada;
   useDocumentTitle();
 
   const cuenta = (c) => especies.filter((e) => e.categoria === c).length;
   const marcadas = especies.filter((e) => e.destacada);
   const destacadas = (marcadas.length ? marcadas : especies).slice(0, 6);
-  const hayApp = Boolean(app?.descripcion || app?.android || app?.ios);
 
   return (
     <>
       <section className="mum-hero position-relative overflow-hidden">
         <span className="mum-blob" aria-hidden="true" />
         <span className="mum-blob mum-blob--2" aria-hidden="true" />
-        <div className="container py-5">
+        <div className="container pt-5 pb-5 mb-4">
           <div className="row align-items-center g-5">
             <div className="col-lg-7">
-              <h1 className="display-4 fw-medium">{territorio.nombre}</h1>
-              {territorio.intro && <p className="lead text-muted">{territorio.intro}</p>}
+              {territorio.territorio && (
+                <p className="mum-etiqueta rounded-pill d-inline-flex align-items-center gap-2 px-3 py-1 mb-3">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                  {territorio.territorio}
+                </p>
+              )}
+              <h1 className="display-3 fw-medium mb-3">{territorio.nombre}</h1>
+              {territorio.intro && <p className="lead text-muted mb-4">{territorio.intro}</p>}
               <div className="d-flex flex-wrap gap-2">
                 <Link className="btn btn-primary btn-lg rounded-pill" to="/biodiversidad">Ver biodiversidad</Link>
                 <Link className="btn btn-outline-primary btn-lg rounded-pill" to="/lugares">Ver lugares</Link>
@@ -35,33 +49,46 @@ export default function Inicio() {
                 {lugares.length > 0 && (
                   <div className="mum-dato"><dt className="fw-medium">{lugares.length} lugares</dt><dd className="small text-muted m-0">para recorrer</dd></div>
                 )}
-                {especies.length > 0 && (
-                  <div className="mum-dato"><dt className="fw-medium">{especies.length} fichas</dt><dd className="small text-muted m-0">de biodiversidad</dd></div>
-                )}
+                <div className="mum-dato"><dt className="fw-medium">3 categorías</dt><dd className="small text-muted m-0">aves, otra fauna y flora</dd></div>
+                <div className="mum-dato"><dt className="fw-medium">Acceso libre</dt><dd className="small text-muted m-0">sin cuentas ni registro</dd></div>
               </dl>
             </div>
-            {galeria.video?.src && (
+            {(galeria.video?.src || portada?.url) && (
               <div className="col-lg-5">
-                <VideoPlayer video={galeria.video} className="mx-auto ms-lg-auto" />
-                {galeria.video.titulo && <p className="small text-muted text-center mt-2 mb-0">{galeria.video.titulo}</p>}
+                <div className="mum-video-marco mx-auto ms-lg-auto">
+                  {galeria.video?.src ? (
+                    <VideoPlayer video={galeria.video} poster={portada} />
+                  ) : (
+                    <ImagenFicha foto={portada} categoria="flora" alt={territorio.nombre} proporcion="4x5" prioridad sizes="(min-width: 992px) 360px, 90vw" className="mum-foto-portada" />
+                  )}
+                </div>
+                <p className="small text-muted text-center mt-2 mb-0">
+                  {galeria.video?.src ? galeria.video.titulo : portada?.credito && `Foto: ${portada.credito}`}
+                </p>
               </div>
             )}
           </div>
         </div>
+        <svg className="mum-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 30S1200 80 1440 36V80H0Z" /></svg>
       </section>
 
-      <div className="container pb-4">
-        <h2 className="h3">Explora el humedal</h2>
-        <p className="text-muted">Tres formas de empezar.</p>
-        <div className="row g-3">
-          <div className="col-md-4"><TarjetaAcceso to="/aves" titulo="Aves" texto={`${cuenta('aves')} fichas`} color="turquesa" categoria="aves" /></div>
-          <div className="col-md-4"><TarjetaAcceso to="/flora" titulo="Flora" texto={`${cuenta('flora')} fichas`} color="oliva" categoria="flora" /></div>
-          <div className="col-md-4"><TarjetaAcceso to="/lugares" titulo="Lugares" texto={`${lugares.length} sectores`} color="celeste" categoria="flora" /></div>
-        </div>
+      <div className="container pb-5 d-flex flex-column gap-5">
+        <Revelar as="section" aria-labelledby="explora-titulo">
+          <h2 id="explora-titulo" className="h2">Explora el humedal</h2>
+          <p className="text-muted">Cuatro formas de empezar.</p>
+          <div className="row g-3">
+            <div className="col-sm-6 col-lg-3"><TarjetaAcceso to="/aves" titulo="Aves" texto={`${cuenta('aves')} fichas`} color="turquesa" categoria="aves" /></div>
+            <div className="col-sm-6 col-lg-3"><TarjetaAcceso to="/fauna" titulo="Otra fauna" texto={`${cuenta('fauna')} fichas`} color="marino" categoria="fauna" /></div>
+            <div className="col-sm-6 col-lg-3"><TarjetaAcceso to="/flora" titulo="Flora" texto={`${cuenta('flora')} fichas`} color="oliva" categoria="flora" /></div>
+            <div className="col-sm-6 col-lg-3"><TarjetaAcceso to="/lugares" titulo="Lugares" texto={`${lugares.length} sectores`} color="celeste" categoria="flora" /></div>
+          </div>
+        </Revelar>
+
+        {territorio.sobre && <Revelar><SeccionSobre sobre={territorio.sobre} foto={territorio.imagenes?.sobre} /></Revelar>}
 
         {destacadas.length > 0 && (
-          <section className="mt-5">
-            <h2 className="h3">Especies destacadas</h2>
+          <Revelar as="section" aria-labelledby="destacadas-titulo">
+            <h2 id="destacadas-titulo" className="h2">Especies destacadas</h2>
             <p className="text-muted">Una muestra del catálogo.</p>
             <CarruselHorizontal etiqueta="Especies destacadas">
               {destacadas.map((e) => (
@@ -72,34 +99,15 @@ export default function Inicio() {
                 </Link>
               ))}
             </CarruselHorizontal>
-          </section>
+          </Revelar>
         )}
 
-        {lugares.length > 0 && (
-          <section className="mt-5">
-            <h2 className="h3">Lugares de interés</h2>
-            <ol className="mum-lista" style={{ columnCount: 'auto', columnWidth: '18rem', columnGap: '2.5rem' }}>
-              {lugares.map((l) => (
-                <li key={l.id}><Link to={rutaLugar(l)}>{l.nombre}</Link></li>
-              ))}
-            </ol>
-          </section>
-        )}
-
-        {hayApp && (
-          <section className="mum-app rounded-5 p-4 p-md-5 mt-5 d-flex flex-wrap gap-3 align-items-center justify-content-between">
-            <div>
-              <h2 className="h3">Lleva el museo en tu bolsillo</h2>
-              {app.descripcion && <p className="mb-0">{app.descripcion}</p>}
-            </div>
-            <Link to="/aplicacion" className="btn btn-turquesa btn-lg rounded-pill">Conocer la app</Link>
-          </section>
-        )}
-
-        <div className="row g-3 mt-2">
-          <div className="col-md-6"><Link to="/galeria" className="mum-tarjeta rounded-5 p-4 text-decoration-none"><h3 className="h5">Galería</h3><p className="mb-0">Fotos y video del humedal, con crédito de cada autor.</p></Link></div>
-          <div className="col-md-6"><Link to="/visita" className="mum-tarjeta rounded-5 p-4 text-decoration-none"><h3 className="h5">Información para visitantes</h3><p className="mb-0">Recomendaciones vigentes y normas de cuidado.</p></Link></div>
-        </div>
+        {contenidos?.inicio?.length > 0 && <Revelar><BloqueEditorial bloques={contenidos.inicio} /></Revelar>}
+        <Revelar><BloqueRecorrido lugares={lugares} /></Revelar>
+        <Revelar><MosaicoGaleria fotos={galeria.fotos} /></Revelar>
+        <Revelar><BloqueVisita visita={visita} /></Revelar>
+        <Revelar><BandaApp app={app} /></Revelar>
+        <Revelar><FranjaTransparencia /></Revelar>
       </div>
     </>
   );

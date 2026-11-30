@@ -7,6 +7,24 @@ npm install
 npm run dev          # http://localhost:5173
 npm run build        # genera /dist
 
+## Pruebas (RNF08)
+npm test             # corre una vez
+npm run test:watch   # modo continuo
+Cubren casos borde: sin foto, sin nombre científico, sin enlaces, ruta inexistente, API caída.
+
+## Datos: JSON hoy, API después (RF09)
+Sin VITE_USAR_API el sitio lee src/data/<humedal>/*.json. Con VITE_USAR_API consume la API de Express.
+Contrato para Backend: docs/CONTRATO_API.md. Despliegue (redirección de rutas, HTTPS): deploy/LEEME_DESPLIEGUE.md.
+
+## Imágenes
+Las fotos se montan desde JSON (portada, bandas, galería, fichas y lugares). Guía completa y reglas de autoría: docs/IMAGENES.md.
+Para sumar fotos nuevas: copiarlas a fuentes-imagenes/ y ejecutar `npm i -D sharp` y `npm run imagenes`.
+
+## Conexión con la API real (Backend)
+La API del Catálogo usa credenciales de aplicación: el navegador no puede tenerlas.
+Se usa un proxy de lectura (server/mum-proxy.js). Pasos y pendientes: docs/INTEGRACION_API_REAL.md.
+El modo VITE_USAR_API anterior era un contrato propuesto y queda reemplazado por esta integración.
+
 ## Cambiar de humedal (RF10)
 - En la URL:       http://localhost:5173/?humedal=demo
 - Por defecto:     archivo .env  ->  VITE_HUMEDAL=demo
