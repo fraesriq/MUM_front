@@ -1,0 +1,11 @@
+/* ---------- Administrador de imágenes ---------- */
+.mum-admin { background: var(--bs-body-bg); }
+.mum-admin__barra { background: var(--mum-marino); color: #fff; }
+.mum-admin__marca { color: #fff; font-weight: 700; }
+.mum-admin__marca:hover { color: var(--mum-turquesa); }
+.mum-admin__barra .btn-outline-light.active { background: #fff; color: var(--mum-marino); }
+.mum-admin__panel { background: var(--mum-suave); }
+.mum-admin__soltar { min-height: 260px; border: 2px dashed var(--mum-linea); background: #fff; cursor: pointer; }
+.mum-admin__soltar:hover { border-color: var(--mum-turquesa); }
+.mum-admin__soltar img { max-height: 420px; object-fit: contain; }
+.mum-admin__orden { width: 5.5rem; }

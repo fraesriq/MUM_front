@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { DatosProvider, useEstadoDatos } from './context/DatosContext';
 import Layout from './components/layout/Layout';
 import Cargando from './components/ui/Cargando';
@@ -15,6 +15,10 @@ import Visita from './pages/Visita';
 import Creditos from './pages/Creditos';
 import Privacidad from './pages/Privacidad';
 import NoEncontrada from './pages/NoEncontrada';
+import AdminLayout from './components/admin/AdminLayout';
+import AdminImagenes from './pages/AdminImagenes';
+import AdminImagenNueva from './pages/AdminImagenNueva';
+import AdminImagen from './pages/AdminImagen';
 
 function Rutas() {
   const { cargando, error, datos, reintentar } = useEstadoDatos();
@@ -24,6 +28,14 @@ function Rutas() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Administrador: protegido con Cloudflare Access en producción (ver LEEME.md) */}
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="imagenes" replace />} />
+          <Route path="imagenes" element={<AdminImagenes />} />
+          <Route path="imagenes/nueva" element={<AdminImagenNueva />} />
+          <Route path="imagenes/:id" element={<AdminImagen />} />
+          <Route path="*" element={<NoEncontrada />} />
+        </Route>
         <Route element={<Layout />}>
           <Route index element={<Inicio />} />
           <Route path="biodiversidad" element={<Biodiversidad />} />
