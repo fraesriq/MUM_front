@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
-import { rutaEspecie, rutaLugar, CATEGORIAS } from '../utils/categorias';
+import { rutaEspecie, rutaLugar } from '../utils/categorias';
 import VideoPlayer from '../components/media/VideoPlayer';
 import TarjetaAcceso from '../components/ui/TarjetaAcceso';
-import CarruselHorizontal from '../components/ui/CarruselHorizontal';
-import ImagenFicha from '../components/ui/ImagenFicha';
+import GaleriaExpansion from '../components/ui/GaleriaExpansion';
 
 /** Portada (RF01). Presenta el museo, el territorio y los accesos principales. */
 export default function Inicio() {
@@ -63,15 +62,16 @@ export default function Inicio() {
           <section className="mt-5">
             <h2 className="h3">Especies destacadas</h2>
             <p className="text-muted">Una muestra del catálogo.</p>
-            <CarruselHorizontal etiqueta="Especies destacadas">
-              {destacadas.map((e) => (
-                <Link key={e.id} to={rutaEspecie(e)} className="text-decoration-none">
-                  <ImagenFicha foto={e.foto} categoria={e.categoria} alt={e.nombreComun} proporcion="1x1" />
-                  <strong className="d-block mt-2 fw-medium">{e.nombreComun}</strong>
-                  <small className="text-muted">{CATEGORIAS[e.categoria]?.nombre}</small>
-                </Link>
-              ))}
-            </CarruselHorizontal>
+            <GaleriaExpansion
+              etiqueta="Galería de especies destacadas"
+              items={destacadas.map((especie) => ({
+                id: especie.id,
+                foto: especie.foto,
+                categoria: especie.categoria,
+                alt: especie.nombreComun,
+                to: rutaEspecie(especie),
+              }))}
+            />
           </section>
         )}
 
