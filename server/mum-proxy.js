@@ -97,7 +97,7 @@ function crearGestorToken({ origin, id, secret, fetchImpl, timeoutMs }) {
 export function crearServidor(config, fetchImpl = fetch) {
   const { origin, id, secret, timeoutMs = 8000 } = config;
   if (!origin || !id || !secret) {
-    throw new Error('Faltan MUM_ORIGIN, MUM_CLIENT_ID o MUM_CLIENT_SECRET (ver .env.server.example).');
+    throw new Error('Faltan MUM_API_URL, MUM_ID_CLIENTE o MUM_API_SECRET (ver .env.example).');
   }
   const base = origin.replace(/\/$/, '');
   const tokens = crearGestorToken({ origin: base, id, secret, fetchImpl, timeoutMs });
@@ -151,10 +151,11 @@ export function crearServidor(config, fetchImpl = fetch) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const usaNombresLocales = process.env.MUM_ID_CLIENTE !== undefined || process.env.MUM_API_SECRET !== undefined;
   const config = {
-    origin: process.env.MUM_ORIGIN,
-    id: process.env.MUM_CLIENT_ID,
-    secret: process.env.MUM_CLIENT_SECRET,
+    origin: process.env.MUM_API_URL,
+    id: usaNombresLocales ? process.env.MUM_ID_CLIENTE : process.env.MUM_CLIENT_ID,
+    secret: usaNombresLocales ? process.env.MUM_API_SECRET : process.env.MUM_CLIENT_SECRET,
     timeoutMs: Number(process.env.MUM_TIMEOUT_MS) || 8000,
   };
   const puerto = Number(process.env.PORT) || 8787;

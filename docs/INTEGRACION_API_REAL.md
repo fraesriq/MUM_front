@@ -16,7 +16,7 @@ Base: `Documentacion_API_MUM.docx` (Francisco Espíndola) y `docs/openapi.yaml` 
 
 ## Lo que falta para conectar (y lo que necesito de Francisco)
 1. **`docs/openapi.yaml`** (nombres exactos de campos de especies, lugares, archivos, contenidos y fuentes). El .docx no los trae.
-2. **Credenciales de lectura** y origen HTTPS del ambiente dev (`MUM_ORIGIN`, `MUM_CLIENT_ID`, `MUM_CLIENT_SECRET`), con alcance solo `catalog:read`.
+2. **Credenciales de lectura** y origen HTTPS del ambiente dev (`MUM_API_URL`, `MUM_ID_CLIENTE`, `MUM_API_SECRET`), con alcance solo `catalog:read`.
 3. **Slugs de categorías** (¿`aves`, `otra-fauna`, `flora`?).
 4. **Dónde vive la configuración del sitio.** La API no tiene "config del territorio". Propuesta: usar `contenidos/aprobados?seccion=` con secciones acordadas: `inicio` (nombre, intro), `sobre`, `app` (descripción), `visita` (recomendaciones), `normas`, `historia`, `canales`. Faltan además: logos (¿archivos de tipo logo?) y **enlaces de tiendas de la app** (RN06).
 5. ¿Existe relación **lugar–especie** ("qué se ve en este lugar")? Hoy el sitio la muestra con datos de ejemplo.
@@ -26,9 +26,8 @@ Base: `Documentacion_API_MUM.docx` (Francisco Espíndola) y `docs/openapi.yaml` 
 
 ## Cómo probar el proxy hoy
 ```
-cp .env.server.example .env.server     # completar las credenciales (no se sube a Git)
 npm run proxy                           # http://localhost:8787
-npm run dev                             # el sitio llama a /api y Vite lo envía al proxy
+npm run dev                             # en otra terminal; Vite envía /api al proxy
 npm run test:proxy                      # 11 pruebas con una API simulada
 ```
 Requiere Node 20.6 o superior.
@@ -37,8 +36,8 @@ Requiere Node 20.6 o superior.
 ---
 ## Cómo se activa (versión actual)
 
-1. `copy .env.server.example .env.server` y completa `MUM_ORIGIN`, `MUM_CLIENT_ID`, `MUM_CLIENT_SECRET` (credencial **catalog:read**).
-2. Terminal 1: `npm run proxy`. Terminal 2: crea `.env` con `VITE_USAR_API=true` y corre `npm run dev`.
+1. Usa el `.env` de la raíz. Si no existe, créalo a partir de `.env.example`. Configura `MUM_API_URL` con el origen HTTPS del backend (sin `/api/v1` ni `/oauth/token`) y completa `MUM_ID_CLIENTE` y `MUM_API_SECRET` (credencial **catalog:read**). No uses el prefijo `VITE_` para credenciales ni publiques el archivo.
+2. En ese mismo `.env`, configura `VITE_USAR_API=true`. Terminal 1: `npm run proxy`. Terminal 2: `npm run dev`. Reinicia ambos procesos tras cambiar su configuración.
 3. `npm run diagnostico-api` imprime la forma (campos y tipos) de cada endpoint, sin secretos ni URLs firmadas. Contrástala con `docs/openapi.yaml`; si un campo se llama distinto, se corrige solo en `src/services/mapeoMUM.js`.
 
 Recorrido: categorías → especies por slug de categoría → detalle por slug. Portada: `/contenidos/aprobados?seccion=inicio`. Lugares sin coordenadas no llevan marcador ni punto en el plano. Las URLs de fotos vencen: el sitio vuelve a consultar solo antes de que caduquen.

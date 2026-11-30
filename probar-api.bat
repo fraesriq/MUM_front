@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 echo Iniciando el proxy de MUM...
-start "Proxy MUM" /min cmd /c "node --env-file=.env.server server\mum-proxy.js"
+start "Proxy MUM" /min cmd /c "npm run proxy"
 timeout /t 4 /nobreak >nul
 echo Probando la API (si Render estaba dormido puede tardar hasta 1 minuto)...
 node scripts\diagnostico-api.mjs > diagnostico-salida.txt 2>&1

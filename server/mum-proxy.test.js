@@ -157,6 +157,6 @@ describe('Proxy de lectura del Catálogo MUM', () => {
   });
 
   it('exige credenciales para arrancar', () => {
-    assert.throws(() => crearServidor({ origin: 'http://x' }), /Faltan MUM_ORIGIN/);
+    assert.throws(() => crearServidor({ origin: 'http://x' }), /Faltan MUM_API_URL/);
   });
 });

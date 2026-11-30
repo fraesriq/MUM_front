@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "proxy": "node --env-file=.env.server server/mum-proxy.js",
+    "proxy": "node --env-file=.env server/mum-proxy.js",
     "test:proxy": "node --test server/mum-proxy.test.js",
     "imagenes": "node scripts/optimizar-imagenes.mjs",
     "diagnostico-api": "node scripts/diagnostico-api.mjs"

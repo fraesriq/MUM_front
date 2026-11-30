@@ -1,10 +1,19 @@
 import { Link } from 'react-router-dom';
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
-import { rutaEspecie, rutaLugar } from '../utils/categorias';
+import { CATEGORIAS, rutaEspecie } from '../utils/categorias';
 import VideoPlayer from '../components/media/VideoPlayer';
 import TarjetaAcceso from '../components/ui/TarjetaAcceso';
-import GaleriaExpansion from '../components/ui/GaleriaExpansion';
+import CarruselHorizontal from '../components/ui/CarruselHorizontal';
+import ImagenFicha from '../components/ui/ImagenFicha';
+import Revelar from '../components/inicio/Revelar';
+import SeccionSobre from '../components/inicio/SeccionSobre';
+import BloqueRecorrido from '../components/inicio/BloqueRecorrido';
+import MosaicoGaleria from '../components/inicio/MosaicoGaleria';
+import BloqueVisita from '../components/inicio/BloqueVisita';
+import BandaApp from '../components/inicio/BandaApp';
+import BloqueEditorial from '../components/inicio/BloqueEditorial';
+import FranjaTransparencia from '../components/inicio/FranjaTransparencia';
 
 /** Portada (RF01). Cada bloque se oculta solo si no tiene datos (RNF08, RF10). */
 export default function Inicio() {
@@ -81,17 +90,16 @@ export default function Inicio() {
           <Revelar as="section" aria-labelledby="destacadas-titulo">
             <h2 id="destacadas-titulo" className="h2">Especies destacadas</h2>
             <p className="text-muted">Una muestra del catálogo.</p>
-            <GaleriaExpansion
-              etiqueta="Galería de especies destacadas"
-              items={destacadas.map((especie) => ({
-                id: especie.id,
-                foto: especie.foto,
-                categoria: especie.categoria,
-                alt: especie.nombreComun,
-                to: rutaEspecie(especie),
-              }))}
-            />
-          </section>
+            <CarruselHorizontal etiqueta="Especies destacadas">
+              {destacadas.map((e) => (
+                <Link key={e.id} to={rutaEspecie(e)} className="text-decoration-none">
+                  <ImagenFicha foto={e.foto} categoria={e.categoria} alt={e.nombreComun} proporcion="1x1" />
+                  <strong className="d-block mt-2 fw-medium">{e.nombreComun}</strong>
+                  <small className="text-muted">{CATEGORIAS[e.categoria]?.nombre}</small>
+                </Link>
+              ))}
+            </CarruselHorizontal>
+          </Revelar>
         )}
 
         {contenidos?.inicio?.length > 0 && <Revelar><BloqueEditorial bloques={contenidos.inicio} /></Revelar>}
