@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ImagenFicha from './ImagenFicha';
-import './GaleriaExpansion.css';
+import '../../styles/GaleriaExpansion.css';
 
 /** Velocidad del avance automático, en píxeles por milisegundo (≈ 24 px/s). */
 const VELOCIDAD = 0.024;
