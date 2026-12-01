@@ -10,3 +10,9 @@
 .mum-admin__soltar img { max-height: 420px; object-fit: contain; }
 .mum-admin__orden { width: 5.5rem; }
 .mum-admin__login { max-width: 440px; background: var(--mum-suave); }
+/* Ojo para mostrar/ocultar la contraseña, dentro del mismo campo */
+.mum-admin__clave { position: relative; }
+.mum-admin__clave .form-control { padding-right: 2.75rem; }
+.mum-admin__ojo { position: absolute; top: 50%; right: 0.4rem; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--bs-secondary-color); cursor: pointer; }
+.mum-admin__ojo:hover { color: var(--mum-marino); background: rgba(10, 25, 66, 0.06); }
+.mum-admin__ojo:focus-visible { outline: 2px solid var(--mum-turquesa); outline-offset: 1px; }
