@@ -9,10 +9,12 @@
  * - Las solicitudes que modifican algo exigen la cabecera x-mum-admin (defensa extra CSRF).
  *
  * Lo usan la Pages Function (functions/api/admin/[[path]].js) y el middleware de Vite en local.
- * Variables: MUM_API_URL, MUM_ADMIN_ID_CLIENTE, MUM_ADMIN_SECRET (cliente catalog:write).
+ * Variables: MUM_ADMIN_ID_CLIENTE, MUM_ADMIN_SECRET (cliente catalog:write) y la URL de la API:
+ * MUM_ADMIN_API_URL si se define (ej. back local), si no MUM_API_URL (la misma del sitio).
  */
 
 const COOKIE = 'mum_admin_sesion';
+const urlApi = (env) => (env.MUM_ADMIN_API_URL || env.MUM_API_URL || '').replace(/\/+$/, '');
 const MAX_CUERPO = 64 * 1024;
 
 // Solo estas rutas de la API se pueden alcanzar desde el administrador.
@@ -56,7 +58,7 @@ let tokenApp = { valor: null, vence: 0, cliente: '' };
 
 async function tokenAplicacion(env, renovar = false) {
   if (!renovar && tokenApp.valor && tokenApp.cliente === env.MUM_ADMIN_ID_CLIENTE && tokenApp.vence > Date.now()) return tokenApp.valor;
-  const respuesta = await fetch(`${env.MUM_API_URL.replace(/\/+$/, '')}/oauth/token`, {
+  const respuesta = await fetch(`${urlApi(env)}/oauth/token`, {
     method: 'POST',
     headers: {
       authorization: `Basic ${btoa(`${env.MUM_ADMIN_ID_CLIENTE}:${env.MUM_ADMIN_SECRET}`)}`,
@@ -71,7 +73,7 @@ async function tokenAplicacion(env, renovar = false) {
 }
 
 async function llamarApi(env, metodo, ruta, { consulta = '', cuerpo, tokenUsuario } = {}) {
-  const destino = `${env.MUM_API_URL.replace(/\/+$/, '')}/api/v1/${ruta}${consulta}`;
+  const destino = `${urlApi(env)}/api/v1/${ruta}${consulta}`;
   const enviar = async (renovar) =>
     fetch(destino, {
       method: metodo,
@@ -94,7 +96,7 @@ async function llamarApi(env, metodo, ruta, { consulta = '', cuerpo, tokenUsuari
 /* ---------- Atención de /api/admin/<ruta> ---------- */
 
 export async function atenderAdmin(request, env, ruta) {
-  if (!env.MUM_API_URL || !env.MUM_ADMIN_ID_CLIENTE || !env.MUM_ADMIN_SECRET) {
+  if (!urlApi(env) || !env.MUM_ADMIN_ID_CLIENTE || !env.MUM_ADMIN_SECRET) {
     return json(503, { message: 'El administrador no está configurado: faltan MUM_API_URL, MUM_ADMIN_ID_CLIENTE o MUM_ADMIN_SECRET.' });
   }
   const limpia = String(ruta || '').replace(/^\/+|\/+$/g, '');
