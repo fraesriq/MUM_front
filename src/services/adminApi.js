@@ -5,6 +5,7 @@
  */
 const BASE = '/api/admin';
 export const TAMANO_MAXIMO = 10 * 1024 * 1024; // R2_MAX_FILE_SIZE_BYTES del back
+export const EVENTO_SESION_EXPIRADA = 'mum-admin-sesion-expirada';
 
 export class ErrorAdmin extends Error {
   constructor(mensaje, estado) {
@@ -21,7 +22,8 @@ async function pedir(ruta, { method = 'GET', body, params } = {}) {
   try {
     respuesta = await fetch(`${BASE}/${ruta}${consulta === '?' ? '' : consulta}`, {
       method,
-      headers: body !== undefined ? { 'content-type': 'application/json' } : undefined,
+      credentials: 'same-origin', // la sesión viaja en una cookie HttpOnly que fija el intermediario
+      headers: { 'x-mum-admin': '1', ...(body !== undefined ? { 'content-type': 'application/json' } : {}) },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
@@ -35,6 +37,8 @@ async function pedir(ruta, { method = 'GET', body, params } = {}) {
     datos = null;
   }
   if (!respuesta.ok) {
+    // Sesión vencida o cerrada en otra pestaña: el administrador vuelve a la pantalla de login.
+    if (respuesta.status === 401 && datos?.error === 'invalid_user_token') window.dispatchEvent(new Event(EVENTO_SESION_EXPIRADA));
     const mensaje =
       datos?.message ||
       (respuesta.status === 403 ? 'No tienes acceso al administrador.' : `Error ${respuesta.status} al consultar la API.`);
@@ -80,6 +84,11 @@ async function todas(ruta, params = {}) {
 }
 
 export const adminApi = {
+  auth: {
+    login: (email, password) => pedir('auth/login', { method: 'POST', body: { email, password } }),
+    logout: () => pedir('auth/logout', { method: 'POST', body: {} }),
+    yo: () => pedir('auth/me'),
+  },
   archivos: {
     listar: (filtros) => pedir('archivos', { params: filtros }),
     obtener: (id) => pedir(`archivos/${id}`),

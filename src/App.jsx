@@ -28,7 +28,7 @@ function Rutas() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Administrador: protegido con Cloudflare Access en producción (ver LEEME.md) */}
+        {/* Administrador: requiere iniciar sesión con un usuario de la tabla usuario (ver LEEME.md) */}
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="imagenes" replace />} />
           <Route path="imagenes" element={<AdminImagenes />} />
