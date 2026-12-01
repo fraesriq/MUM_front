@@ -15,7 +15,8 @@ export default function LoginAdmin({ onIngreso, aviso }) {
     setEnviando(true);
     setError(null);
     try {
-      const { usuario } = await adminApi.auth.login(email.trim(), password);
+      // Sin espacios al inicio o al final: suelen colarse al copiar y pegar o al autocompletar.
+      const { usuario } = await adminApi.auth.login(email.trim(), password.trim());
       setPassword('');
       onIngreso(usuario);
     } catch (err) {
