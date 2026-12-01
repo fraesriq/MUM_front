@@ -57,23 +57,29 @@ Video: public/video/mum-humedal.mp4 (si no existe, se muestra un aviso).
 Lista, sube, edita, autoriza y asocia fotos a especies y lugares usando la API de MUM_back.
 
 - Rutas: /admin/imagenes, /admin/imagenes/nueva, /admin/imagenes/:id
+- Ingreso con usuario y contraseña de la tabla `usuario` de la BD (roles administrador y editor).
+  Tras 5 intentos fallidos la cuenta se bloquea 15 minutos. Cada cambio queda en log_cambios
+  con el correo de quien lo hizo.
 - El navegador llama a /api/admin/*. Ese intermediario (functions/_lib/adminProxy.js) guarda el
-  secreto, pide un token catalog:write y reenvía solo las rutas permitidas. El secreto nunca
-  llega al navegador ni al build.
+  secreto de la aplicación (catalog:write), deja la sesión en una cookie HttpOnly y reenvía solo
+  las rutas permitidas. Ni el secreto ni el token de sesión llegan al JavaScript del navegador.
 - La foto se sube directo a R2 con una URL firmada. Antes se puede optimizar (máx. 2400 px, WebP).
 
+### Usuarios (en MUM_back)
+    npm run usuario -- crear correo@dominio.cl "Nombre Apellido" administrador
+    npm run usuario -- listar
+    npm run usuario -- clave correo@dominio.cl        (contraseña nueva)
+    npm run usuario -- desactivar correo@dominio.cl
+    npm run usuario -- activar correo@dominio.cl      (también quita el bloqueo)
+La contraseña generada se muestra una sola vez.
+
 ### En local
-1. Copia .env.example a .env y completa MUM_API_URL, MUM_ID_CLIENTE y MUM_API_SECRET con un
-   cliente que tenga alcance catalog:write. Lo crea el responsable del back:
+1. En .env completa MUM_API_URL (http://localhost:3000 si el back corre local) y
+   MUM_ADMIN_ID_CLIENTE / MUM_ADMIN_SECRET con un cliente catalog:write. Lo crea el responsable del back:
    npm run client -- create "admin imagenes front" catalog:write
-2. npm run dev y abre http://localhost:5173/admin. En local no hay login: el middleware de Vite
-   solo responde desde el mismo equipo.
+2. npm run dev y abre /admin. El middleware de Vite atiende /api/admin y solo responde desde este equipo.
 
 ### En Cloudflare Pages
-1. Settings > Variables (cifradas): MUM_API_URL, MUM_ID_CLIENTE, MUM_API_SECRET,
-   CF_ACCESS_TEAM_DOMAIN (ej. mum.cloudflareaccess.com) y CF_ACCESS_AUD.
-2. Zero Trust > Access > Applications > Self-hosted: protege <dominio>/admin y <dominio>/api/admin
-   con una política que permita solo los correos de los administradores. Copia el
-   "Application Audience (AUD) Tag" en CF_ACCESS_AUD.
-3. Sin CF_ACCESS_* el administrador responde 503: nunca queda abierto por error.
-4. El bucket R2 debe permitir PUT desde el dominio en su regla CORS (ver MUM_back/docs/configuracion_r2.md).
+1. Settings > Variables (cifradas): MUM_API_URL, MUM_ADMIN_ID_CLIENTE, MUM_ADMIN_SECRET.
+2. Sin esas variables el administrador responde 503.
+3. El bucket R2 debe permitir PUT desde el dominio en su regla CORS (ver MUM_back/docs/configuracion_r2.md).
