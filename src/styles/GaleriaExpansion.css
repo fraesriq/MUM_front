@@ -1,0 +1,135 @@
+/* Galería deslizable con vista ampliada (Especies destacadas en Inicio). */
+.mum-galeria-exp { user-select: none; }
+
+/* Ventana y pista en bucle: 1 tarjeta en móvil, 2 en tablet, 3 en escritorio. */
+.mum-galeria-exp__ventana {
+  container-type: inline-size;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  /* Bordes difuminados: las tarjetas entran y salen suavemente. */
+  --mum-galeria-fundido: clamp(1.5rem, 6%, 4.5rem);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--mum-galeria-fundido), #000 calc(100% - var(--mum-galeria-fundido)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--mum-galeria-fundido), #000 calc(100% - var(--mum-galeria-fundido)), transparent);
+}
+.mum-galeria-exp__ventana:active { cursor: grabbing; }
+.mum-galeria-exp__pista {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  will-change: transform;
+}
+
+.mum-galeria-exp__tarjeta {
+  position: relative;
+  flex: 0 0 100cqw;
+  padding: 0;
+  border: 1px solid var(--mum-linea);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--mum-suave);
+  cursor: zoom-in;
+  transition: border-color 0.5s;
+}
+@media (min-width: 576px) { .mum-galeria-exp__tarjeta { flex-basis: calc((100cqw - 1.5rem) / 2); } }
+@media (min-width: 992px) { .mum-galeria-exp__tarjeta { flex-basis: calc((100cqw - 3rem) / 3); } }
+.mum-galeria-exp__tarjeta:hover { border-color: var(--mum-turquesa); }
+.mum-galeria-exp__tarjeta:focus-visible { outline: 3px solid var(--mum-magenta); outline-offset: -3px; }
+.mum-galeria-exp__tarjeta img { -webkit-user-drag: none; pointer-events: none; }
+
+/* Imagen 3:2 con zoom suave al pasar el cursor. */
+.mum-galeria-exp__imagen .ratio { --bs-aspect-ratio: 66.6667%; border-radius: 0 !important; }
+.mum-galeria-exp__imagen img,
+.mum-galeria-exp__imagen .mum-imagen__reserva { transition: transform 0.7s ease-out; }
+.mum-galeria-exp__tarjeta:hover .mum-galeria-exp__imagen img,
+.mum-galeria-exp__tarjeta:hover .mum-galeria-exp__imagen .mum-imagen__reserva { transform: scale(1.05); }
+
+.mum-galeria-exp__velo,
+.mum-galeria-exp__velo-lateral { position: absolute; inset: 0; pointer-events: none; }
+.mum-galeria-exp__velo { background: linear-gradient(to top, rgba(10, 25, 66, 0.22), transparent 45%); }
+.mum-galeria-exp__velo-lateral {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.3), transparent, rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.mum-galeria-exp__tarjeta:hover .mum-galeria-exp__velo-lateral { opacity: 1; }
+
+/* Pie: puntos y flechas. */
+.mum-galeria-exp__pie { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+.mum-galeria-exp__puntos { display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; }
+.mum-galeria-exp__punto {
+  width: 0.5rem;
+  height: 0.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(10, 25, 66, 0.2);
+  transition: width 0.3s, background-color 0.3s;
+}
+.mum-galeria-exp__punto:hover { background: rgba(10, 25, 66, 0.45); }
+.mum-galeria-exp__punto.is-activo { width: 2rem; background: var(--mum-marino); }
+
+.mum-galeria-exp__flechas { display: flex; gap: 0.75rem; }
+.mum-galeria-exp__flecha {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--mum-linea);
+  background: #fff;
+  color: var(--mum-marino);
+  box-shadow: 0 2px 6px rgba(10, 25, 66, 0.08);
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+.mum-galeria-exp__flecha:hover:not(:disabled) { background: var(--mum-marino); border-color: var(--mum-marino); color: #fff; }
+.mum-galeria-exp__flecha:active:not(:disabled) { transform: scale(0.95); }
+.mum-galeria-exp__flecha:disabled { opacity: 0.4; }
+
+/* Vista ampliada a pantalla completa. */
+.mum-galeria-exp__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 10, 25, 0.95);
+  backdrop-filter: blur(4px);
+}
+@media (min-width: 768px) { .mum-galeria-exp__modal { padding: 2rem; } }
+
+.mum-galeria-exp__modal-contenido { width: min(100%, calc(75vh * 4 / 3)); text-align: center; color: #fff; }
+.mum-galeria-exp__modal-imagen .ratio { border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6); }
+.mum-galeria-exp__modal-imagen img { object-fit: contain; background: #000; }
+.mum-galeria-exp__modal-imagen p { color: rgba(255, 255, 255, 0.6) !important; }
+.mum-galeria-exp__modal-texto { margin-top: 1rem; }
+.mum-galeria-exp__modal-texto p { color: rgba(255, 255, 255, 0.6); }
+
+.mum-galeria-exp__cerrar,
+.mum-galeria-exp__modal-flecha {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(10, 25, 66, 0.8);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s, transform 0.1s;
+}
+.mum-galeria-exp__cerrar:hover,
+.mum-galeria-exp__modal-flecha:hover { background: #1d2f63; }
+.mum-galeria-exp__modal-flecha:active { transform: scale(0.95); }
+.mum-galeria-exp__cerrar { top: 1.5rem; right: 1.5rem; width: 2.5rem; height: 2.5rem; }
+.mum-galeria-exp__modal-flecha { width: 3rem; height: 3rem; }
+.mum-galeria-exp__modal-flecha--izq { left: 1rem; }
+.mum-galeria-exp__modal-flecha--der { right: 1rem; }
+@media (min-width: 768px) {
+  .mum-galeria-exp__modal-flecha--izq { left: 3rem; }
+  .mum-galeria-exp__modal-flecha--der { right: 3rem; }
+}

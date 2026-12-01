@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { cargarHumedal, humedalActivo } from '../services/api';
+import { cargarHumedal, humedalActivo, modoDatos } from '../services/api';
 
 const DatosContext = createContext(null);
 
@@ -17,6 +17,21 @@ export function DatosProvider({ children }) {
       vivo = false;
     };
   }, [intento]);
+
+  // Las URLs de las fotos de la API vencen: se vuelve a consultar en silencio antes de que eso ocurra.
+  useEffect(() => {
+    const datos = estado.datos;
+    if (!datos || modoDatos !== 'api') return undefined;
+    const vencimientos = [...datos.galeria.fotos, ...datos.especies.map((e) => e.foto), ...datos.lugares.flatMap((l) => l.fotos)]
+      .map((f) => f?.urlVence)
+      .filter(Number.isFinite);
+    if (!vencimientos.length) return undefined;
+    const espera = Math.max(30_000, Math.min(...vencimientos) - Date.now() - 60_000);
+    const t = setTimeout(() => {
+      cargarHumedal(humedalActivo()).then((nuevos) => setEstado({ cargando: false, error: null, datos: nuevos })).catch(() => {});
+    }, espera);
+    return () => clearTimeout(t);
+  }, [estado.datos]);
 
   const reintentar = useCallback(() => setIntento((n) => n + 1), []);
   const valor = useMemo(() => ({ ...estado, reintentar }), [estado, reintentar]);

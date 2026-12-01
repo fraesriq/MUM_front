@@ -17,7 +17,7 @@ const ilustracion = (c) => (c === 'paisaje' ? 'flora' : c);
 
 /** Galería y video (RF05, RF06, RF12). */
 export default function Galeria() {
-  const { galeria } = useDatos();
+  const { galeria, territorio } = useDatos();
   useDocumentTitle('Galería');
   const [pestana, setPestana] = useState('fotos');
   const [filtro, setFiltro] = useState('todos');
@@ -39,7 +39,7 @@ export default function Galeria() {
 
   return (
     <div className="container pb-5">
-      <BandaTitulo titulo="Galería" texto="Fotografías y video autorizados del humedal." color="marino" />
+      <BandaTitulo titulo="Galería" texto="Fotografías y video autorizados del humedal." color="marino" foto={territorio.imagenes?.bandas?.galeria} />
 
       <div className="mum-tabs" role="tablist" aria-label="Tipo de contenido">
         <button type="button" role="tab" aria-selected={pestana === 'fotos'} onClick={() => setPestana('fotos')}>Fotos</button>
@@ -53,6 +53,7 @@ export default function Galeria() {
               <EstadoVacio titulo="Aún no hay fotos publicadas." />
             ) : (
               <>
+                {new Set(galeria.fotos.map((f) => f.categoria).filter(Boolean)).size > 1 && (
                 <div className="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filtrar fotos">
                   {FILTROS.map(([clave, etiqueta]) => (
                     <button key={clave} type="button" className={`mum-chip btn rounded-pill${filtro === clave ? ' active' : ''}`} aria-pressed={filtro === clave} onClick={() => setFiltro(clave)}>
@@ -60,9 +61,11 @@ export default function Galeria() {
                     </button>
                   ))}
                 </div>
+                )}
                 {galeria.fotos.some((f) => f.estado === 'pendiente') && (
                   <EstadoVacio titulo="Hay fotos pendientes de autorización." texto="Cada foto mostrará su autor o fuente y una descripción alternativa." />
                 )}
+                {fotos.length === 0 && <EstadoVacio titulo="No hay fotos en esta categoría." />}
                 <div className="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4">
                   {fotos.map((f, i) => (
                     <div className="col" key={f.id ?? i}>
