@@ -159,3 +159,6 @@ vite.config.ts.timestamp-*
 diagnostico-salida.txt
 
 backend
+
+# Secretos locales de wrangler (Cloudflare Pages)
+.dev.vars
