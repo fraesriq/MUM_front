@@ -10,5 +10,120 @@
   "logoOscuro": {
     "src": "/logos/mum-logo-fondo-oscuro.png",
     "alt": "MUM humedal, Museo Urbano Mayaca"
+  },
+  "sobre": {
+    "titulo": "Un museo sin paredes",
+    "estado": "pendiente",
+    "texto": "En el Museo Urbano del Mayaca el humedal es la colección. Cada parada del recorrido muestra un rincón distinto del lugar y de quienes lo habitan.",
+    "pilares": [
+      {
+        "icono": "agua",
+        "titulo": "Museo vivo",
+        "texto": "Se recorre caminando, sin vitrinas ni entradas a una sala."
+      },
+      {
+        "icono": "ave",
+        "titulo": "Humedal urbano",
+        "texto": "Aves, fauna y flora dentro de la ciudad, entre Quillota y La Cruz."
+      },
+      {
+        "icono": "personas",
+        "titulo": "Para todas las personas",
+        "texto": "Información abierta, sin cuentas ni registro."
+      }
+    ]
+  },
+  "imagenes": {
+    "portada": {
+      "url": "/img/laguna-960.webp",
+      "srcSet": "/img/laguna-480.webp 480w, /img/laguna-960.webp 960w, /img/laguna-1600.webp 1600w",
+      "ancho": 960,
+      "alto": 640,
+      "alt": "Laguna del humedal con juncos y plantas acuáticas flotando",
+      "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+      "estado": "pendiente",
+      "posicion": "60% center"
+    },
+    "sobre": {
+      "url": "/img/vista-aerea-960.webp",
+      "srcSet": "/img/vista-aerea-480.webp 480w, /img/vista-aerea-960.webp 960w",
+      "ancho": 960,
+      "alto": 639,
+      "alt": "Vista aérea del humedal: un cauce de agua entre vegetación y caminos",
+      "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+      "estado": "pendiente"
+    },
+    "bandas": {
+      "biodiversidad": {
+        "url": "/img/laguna-960.webp",
+        "srcSet": "/img/laguna-480.webp 480w, /img/laguna-960.webp 960w, /img/laguna-1600.webp 1600w",
+        "ancho": 960,
+        "alto": 640,
+        "alt": "Laguna del humedal con juncos y plantas acuáticas flotando",
+        "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+        "estado": "pendiente",
+        "posicion": "center 55%"
+      },
+      "aves": {
+        "url": "/img/laguna-960.webp",
+        "srcSet": "/img/laguna-480.webp 480w, /img/laguna-960.webp 960w, /img/laguna-1600.webp 1600w",
+        "ancho": 960,
+        "alto": 640,
+        "alt": "Laguna del humedal con juncos y plantas acuáticas flotando",
+        "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+        "estado": "pendiente",
+        "posicion": "center 60%"
+      },
+      "fauna": {
+        "url": "/img/agua-960.webp",
+        "srcSet": "/img/agua-480.webp 480w, /img/agua-960.webp 960w",
+        "ancho": 960,
+        "alto": 720,
+        "alt": "Superficie del agua con ondas y reflejos",
+        "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+        "estado": "pendiente",
+        "posicion": "center"
+      },
+      "flora": {
+        "url": "/img/bosque-960.webp",
+        "srcSet": "/img/bosque-480.webp 480w, /img/bosque-960.webp 960w",
+        "ancho": 960,
+        "alto": 720,
+        "alt": "Copas de árboles vistas desde arriba",
+        "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+        "estado": "pendiente",
+        "posicion": "center"
+      },
+      "lugares": {
+        "url": "/img/vista-aerea-960.webp",
+        "srcSet": "/img/vista-aerea-480.webp 480w, /img/vista-aerea-960.webp 960w",
+        "ancho": 960,
+        "alto": 639,
+        "alt": "Vista aérea del humedal: un cauce de agua entre vegetación y caminos",
+        "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+        "estado": "pendiente",
+        "posicion": "center 40%"
+      },
+      "galeria": {
+        "url": "/img/tierra-960.webp",
+        "srcSet": "/img/tierra-480.webp 480w, /img/tierra-960.webp 960w",
+        "ancho": 960,
+        "alto": 720,
+        "alt": "Textura de tierra seca con marcas y grietas",
+        "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+        "estado": "pendiente",
+        "posicion": "center"
+      },
+      "visita": {
+        "url": "/img/piedras-960.webp",
+        "srcSet": "/img/piedras-480.webp 480w, /img/piedras-960.webp 960w",
+        "ancho": 960,
+        "alto": 720,
+        "alt": "Piedras de río en la orilla, con el cielo reflejado en el agua",
+        "credito": "Manual de identidad gráfica del MUM (autoría por confirmar)",
+        "estado": "pendiente",
+        "posicion": "center 60%"
+      }
+    }
   }
 }

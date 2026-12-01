@@ -6,7 +6,7 @@ import Insignia from '../components/ui/Insignia';
 
 /** Información para visitantes (RF08). Recomendaciones vigentes separadas de la historia. */
 export default function Visita() {
-  const { visita } = useDatos();
+  const { visita, territorio } = useDatos();
   useDocumentTitle('Información para visitantes');
   const recomendaciones = visita.recomendaciones ?? [];
   const si = visita.normas?.si ?? [];
@@ -15,7 +15,7 @@ export default function Visita() {
 
   return (
     <div className="container pb-5">
-      <BandaTitulo titulo="Información para visitantes" color="turquesa">
+      <BandaTitulo titulo="Información para visitantes" color="turquesa" foto={territorio.imagenes?.bandas?.visita}>
         <Insignia estado={visita.estado} texto="Pendiente de aprobación" />
       </BandaTitulo>
 
