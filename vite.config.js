@@ -25,7 +25,7 @@ function adminLocal(env) {
         for await (const parte of req) partes.push(parte);
         const cuerpo = partes.length ? Buffer.concat(partes) : undefined;
         const cabeceras = {};
-        for (const nombre of ['content-type', 'cookie']) if (req.headers[nombre]) cabeceras[nombre] = req.headers[nombre];
+        for (const nombre of ['content-type', 'cookie', 'x-mum-admin']) if (req.headers[nombre]) cabeceras[nombre] = req.headers[nombre];
         const request = new Request(`http://localhost${req.originalUrl}`, {
           method: req.method,
           headers: cabeceras,
