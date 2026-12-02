@@ -25,6 +25,12 @@ Base: `Documentacion_API_MUM.docx` (Francisco Espíndola) y `docs/openapi.yaml` 
 8. ¿El ambiente dev ya tiene las semillas con datos reales?
 
 ## Cómo probar el proxy hoy
+
+En Cloudflare Pages, `functions/api/v1/[[ruta]].js` atiende `/api/v1/*` en el mismo dominio. No se ejecuta `npm run proxy` en Pages. Despliega desde el repositorio con `npm run build` y salida `dist`; subir solo los archivos estáticos no instala la función.
+
+En **Settings → Variables and Secrets**, selecciona el entorno que recibe `develop` (Preview, o Production si es la rama principal del proyecto de desarrollo). Configura `VITE_USAR_API=true`, `VITE_HUMEDAL=mayaca` y `VITE_API_BASE=/api/v1`. Para la función define `MUM_API_URL` (origen HTTPS, sin ruta), `MUM_ID_CLIENTE` y `MUM_API_SECRET` (cifrado, sin prefijo `VITE_`, alcance `catalog:read`). Usa credenciales de desarrollo solo en ramas de confianza. Vuelve a desplegar y comprueba que `/api/v1/categorias` devuelve el catálogo en JSON.
+
+En local:
 ```
 npm run proxy                           # http://localhost:8787
 npm run dev                             # en otra terminal; Vite envía /api al proxy
