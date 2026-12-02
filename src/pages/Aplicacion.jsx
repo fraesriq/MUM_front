@@ -1,22 +1,7 @@
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import BandaTitulo from '../components/ui/BandaTitulo';
-
-/** Botón de tienda. Sin enlace oficial: "Próximamente disponible" (RN06). */
-function BotonTienda({ nombre, url }) {
-  if (url) {
-    return (
-      <a className="btn btn-primary btn-lg rounded-pill" href={url} target="_blank" rel="noopener noreferrer">
-        Descargar para {nombre}
-      </a>
-    );
-  }
-  return (
-    <button type="button" className="btn btn-outline-secondary btn-lg rounded-pill" disabled aria-disabled="true">
-      {nombre}: próximamente disponible
-    </button>
-  );
-}
+import BotonTienda from '../components/ui/BotonTienda';
 
 /** Aplicación móvil (RF07). */
 export default function Aplicacion() {

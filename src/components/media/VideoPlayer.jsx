@@ -5,8 +5,9 @@ import { useEffect, useRef, useState } from 'react';
  * Si el archivo no existe o falla, muestra un aviso claro en vez de un reproductor roto.
  *
  * @param {{src: string, titulo?: string}} [props.video]
+ * @param {{url?: string, credito?: string}} [props.poster]  Foto que se ve mientras carga o si el video falla.
  */
-export default function VideoPlayer({ video, ancho = false, className = '' }) {
+export default function VideoPlayer({ video, poster, ancho = false, className = '' }) {
   const ref = useRef(null);
   const [lista, setLista] = useState(false);
   const [falla, setFalla] = useState(false);
@@ -42,6 +43,7 @@ export default function VideoPlayer({ video, ancho = false, className = '' }) {
           autoPlay
           playsInline
           preload="metadata"
+          poster={poster?.url}
           aria-label={video.titulo || 'Video del humedal'}
           onCanPlay={() => setLista(true)}
           onError={() => setFalla(true)}
@@ -50,8 +52,12 @@ export default function VideoPlayer({ video, ancho = false, className = '' }) {
         </video>
       )}
       {(!lista || falla) && (
-        <div className="mum-video__aviso position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center text-white text-center p-3">
-          {falla ? 'El video no está disponible por ahora.' : 'Cargando video…'}
+        <div className={`mum-video__aviso position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center text-white text-center p-3 ${poster?.url ? 'align-items-end' : 'align-items-center'}`}>
+          {poster?.url && <img src={poster.url} srcSet={poster.srcSet} sizes="(min-width: 992px) 360px, 90vw" alt="" aria-hidden="true" className="position-absolute top-0 start-0 w-100 h-100" style={{ objectFit: 'cover', objectPosition: poster.posicion }} />}
+          <span className="position-relative d-flex flex-column gap-1 align-items-center">
+            <span className="mum-video__texto rounded-pill px-3 py-1">{falla ? 'El video no está disponible por ahora.' : 'Cargando video…'}</span>
+            {poster?.url && <small className="mum-video__texto rounded-pill px-2">Foto: {poster.credito || 'crédito pendiente'}</small>}
+          </span>
         </div>
       )}
       {lista && !falla && (
