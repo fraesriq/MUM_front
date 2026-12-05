@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import BotonTienda from '../ui/BotonTienda';
 
 /** Teléfono dibujado con CSS: ilustra la app sin usar capturas que aún no existen. */
 function TelefonoMock() {
@@ -13,7 +12,7 @@ function TelefonoMock() {
   );
 }
 
-/** Difusión de la app móvil (RF07). Sin enlaces oficiales: "próximamente disponible" (RN06). */
+/** Difusión de la app móvil (RF07). App en desarrollo: solo el aviso, sin botones de tienda (RN06). */
 export default function BandaApp({ app }) {
   if (!app?.descripcion && !app?.android && !app?.ios) return null;
   const beneficios = (app.beneficios ?? []).filter((b) => b?.titulo);
@@ -28,11 +27,7 @@ export default function BandaApp({ app }) {
               {beneficios.map((b) => <li key={b.titulo} className="list-inline-item mum-app__chip rounded-pill px-3 py-1 mb-2">{b.titulo}</li>)}
             </ul>
           )}
-          <div className="d-flex flex-wrap gap-2">
-            <BotonTienda nombre="Android" url={app.android} claro />
-            <BotonTienda nombre="iOS" url={app.ios} claro />
-          </div>
-          <Link to="/aplicacion" className="d-inline-block mt-3 text-white fw-medium">Conocer la app →</Link>
+          <Link to="/aplicacion" className="d-inline-block text-white fw-medium">Conocer la app →</Link>
         </div>
         <div className="col-lg-4 d-flex justify-content-center"><TelefonoMock /></div>
       </div>

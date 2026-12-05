@@ -42,6 +42,7 @@
   ],
   "cta": {
     "label": "Visita",
-    "to": "/visita"
+    "to": "/visita",
+    "oculto": true
   }
 }
