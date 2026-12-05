@@ -83,9 +83,11 @@ export default function Inicio() {
             <p className="text-muted">Una muestra del catálogo.</p>
             <CarruselHorizontal etiqueta="Especies destacadas">
               {destacadas.map((e) => (
-                <Link key={e.id} to={rutaEspecie(e)} className="text-decoration-none">
-                  <ImagenFicha foto={e.foto} categoria={e.categoria} alt={e.nombreComun} proporcion="1x1" />
-                  <strong className="d-block mt-2 fw-medium">{e.nombreComun}</strong>
+                <Link key={e.id} to={rutaEspecie(e)} className="d-block text-decoration-none" draggable={false}>
+                  <div className="mum-carr__marco">
+                    <ImagenFicha foto={e.foto} categoria={e.categoria} alt={e.nombreComun} proporcion="4x3" />
+                  </div>
+                  <strong className="mum-carr__titulo">{e.nombreComun}</strong>
                   <small className="text-muted">{CATEGORIAS[e.categoria]?.nombre}</small>
                 </Link>
               ))}
