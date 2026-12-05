@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import EstadoVacio from '../ui/EstadoVacio';
+import Paginacion from '../ui/Paginacion';
 import TarjetaEspecie from './TarjetaEspecie';
 import TarjetaExpandida from './TarjetaExpandida';
 
@@ -15,8 +17,18 @@ const sinMovimiento = () => typeof window.matchMedia === 'function' && window.ma
  * Animación (técnica FLIP): antes del cambio se mide dónde está cada tarjeta; después,
  * cada una parte desde su posición anterior y se desliza a la nueva. La tarjeta que se
  * abre crece desde el tamaño que tenía recortando su contenido (clip-path), sin deformarlo.
+ *
+ * Con porPagina, muestra esa cantidad de fichas y una paginación. La página va en la URL (?pagina=2),
+ * así el botón Atrás del navegador y los enlaces compartidos la respetan.
  */
-export default function GrillaEspecies({ especies, textoVacio = 'No hay fichas que mostrar.', expandible = false }) {
+export default function GrillaEspecies({ especies, textoVacio = 'No hay fichas que mostrar.', expandible = false, porPagina }) {
+  const [params, setParams] = useSearchParams();
+  const contenedor = useRef(null);
+  const totalPaginas = porPagina ? Math.max(1, Math.ceil((especies?.length ?? 0) / porPagina)) : 1;
+  const pedida = Number.parseInt(params.get('pagina') ?? '1', 10);
+  const pagina = Number.isFinite(pedida) ? Math.min(Math.max(1, pedida), totalPaginas) : 1;
+  const visibles = porPagina ? (especies ?? []).slice((pagina - 1) * porPagina, pagina * porPagina) : especies;
+
   const [abierta, setAbierta] = useState(null);
   const ultimaAbierta = useRef(null);
   const nodos = useRef(new Map());
@@ -73,8 +85,24 @@ export default function GrillaEspecies({ especies, textoVacio = 'No hay fichas q
 
   // Si la ficha abierta deja de estar en la lista (por ejemplo, al cambiar de categoría), se cierra.
   useEffect(() => {
-    if (abierta && !especies?.some((e) => e.id === abierta)) setAbierta(null);
-  }, [especies, abierta]);
+    if (abierta && !visibles?.some((e) => e.id === abierta)) setAbierta(null);
+  }, [visibles, abierta]);
+
+  const cambiarPagina = (n) => {
+    setAbierta(null);
+    ultimaAbierta.current = null;
+    const siguientes = new URLSearchParams(params);
+    if (n === 1) siguientes.delete('pagina');
+    else siguientes.set('pagina', String(n));
+    setParams(siguientes);
+    // Vuelve al inicio de la grilla, bajo la cabecera fija.
+    const nodo = contenedor.current;
+    if (nodo && typeof window.scrollTo === 'function') {
+      const cabecera = document.querySelector('.mum-header')?.getBoundingClientRect().height ?? 0;
+      const destino = window.scrollY + nodo.getBoundingClientRect().top - cabecera - 16;
+      window.scrollTo({ top: Math.max(0, destino), behavior: sinMovimiento() ? 'auto' : 'smooth' });
+    }
+  };
 
   const registrar = (id) => (nodo) => {
     if (nodo) nodos.current.set(id, nodo);
@@ -83,18 +111,21 @@ export default function GrillaEspecies({ especies, textoVacio = 'No hay fichas q
 
   if (!especies?.length) return <EstadoVacio titulo={textoVacio} />;
   return (
-    <div className="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4">
-      {especies.map((e) =>
-        expandible && e.id === abierta ? (
-          <div className="col mum-grilla__abierta" key={e.id} ref={registrar(e.id)}>
-            <TarjetaExpandida especie={e} onCerrar={cerrar} />
-          </div>
-        ) : (
-          <div className="col" key={e.id} ref={expandible ? registrar(e.id) : undefined}>
-            <TarjetaEspecie especie={e} onAbrir={expandible ? abrir : undefined} />
-          </div>
-        ),
-      )}
+    <div ref={contenedor}>
+      <div key={pagina} className={`row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4${porPagina ? ' mum-grilla__pagina' : ''}`}>
+        {visibles.map((e) =>
+          expandible && e.id === abierta ? (
+            <div className="col mum-grilla__abierta" key={e.id} ref={registrar(e.id)}>
+              <TarjetaExpandida especie={e} onCerrar={cerrar} />
+            </div>
+          ) : (
+            <div className="col" key={e.id} ref={expandible ? registrar(e.id) : undefined}>
+              <TarjetaEspecie especie={e} onAbrir={expandible ? abrir : undefined} />
+            </div>
+          ),
+        )}
+      </div>
+      {porPagina && <Paginacion actual={pagina} total={totalPaginas} onCambiar={cambiarPagina} />}
     </div>
   );
 }
