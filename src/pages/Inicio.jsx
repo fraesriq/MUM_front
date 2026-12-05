@@ -18,7 +18,6 @@ import FranjaTransparencia from '../components/inicio/FranjaTransparencia';
 /** Portada (RF01). Cada bloque se oculta solo si no tiene datos (RNF08, RF10). */
 export default function Inicio() {
   const { territorio, especies, lugares, galeria, visita, app, contenidos } = useDatos();
-  const portada = territorio.imagenes?.portada;
   useDocumentTitle();
 
   const cuenta = (c) => especies.filter((e) => e.categoria === c).length;
@@ -53,20 +52,12 @@ export default function Inicio() {
                 <div className="mum-dato"><dt className="fw-medium">Acceso libre</dt><dd className="small text-muted m-0">sin cuentas ni registro</dd></div>
               </dl>
             </div>
-            {(galeria.video?.src || portada?.url) && (
-              <div className="col-lg-5">
-                <div className="mum-video-marco mx-auto ms-lg-auto">
-                  {galeria.video?.src ? (
-                    <VideoPlayer video={galeria.video} poster={portada} />
-                  ) : (
-                    <ImagenFicha foto={portada} categoria="flora" alt={territorio.nombre} proporcion="4x5" prioridad sizes="(min-width: 992px) 360px, 90vw" className="mum-foto-portada" />
-                  )}
-                </div>
-                <p className="small text-muted text-center mt-2 mb-0">
-                  {galeria.video?.src ? galeria.video.titulo : portada?.credito && `Foto: ${portada.credito}`}
-                </p>
+            <div className={`col-lg-5${galeria.video?.src ? "" : " d-none d-lg-block"}`}>
+              <div className="mum-video-marco mx-auto ms-lg-auto">
+                {galeria.video?.src ? <VideoPlayer video={galeria.video} /> : <div className="mum-video-marco__vacio" aria-hidden="true" />}
               </div>
-            )}
+              {galeria.video?.titulo && <p className="small text-muted text-center mt-2 mb-0">{galeria.video.titulo}</p>}
+            </div>
           </div>
         </div>
         <svg className="mum-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 30S1200 80 1440 36V80H0Z" /></svg>
@@ -87,7 +78,7 @@ export default function Inicio() {
         {territorio.sobre && <Revelar><SeccionSobre sobre={territorio.sobre} foto={territorio.imagenes?.sobre} /></Revelar>}
 
         {destacadas.length > 0 && (
-          <Revelar as="section" aria-labelledby="destacadas-titulo">
+          <Revelar as="section" aria-labelledby="destacadas-titulo" className="mum-destacadas">
             <h2 id="destacadas-titulo" className="h2">Especies destacadas</h2>
             <p className="text-muted">Una muestra del catálogo.</p>
             <CarruselHorizontal etiqueta="Especies destacadas">
