@@ -968,3 +968,108 @@ img {
   .mum-sobre__lista--visto .mum-pilar--fila { animation: none; }
   .mum-pilar--fila:hover, .mum-pilar--fila:hover .mum-pilar__icono { transform: none; }
 }
+
+/* ---------- Pop-up Normas de visita (components/inicio/ModalNormasVisita.jsx) ---------- */
+.mum-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(10, 25, 66, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.mum-modal--visible {
+  opacity: 1;
+}
+.mum-modal__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  background: #fff;
+  color: var(--mum-marino);
+  border-radius: 1.25rem;
+  border-top: 6px solid var(--mum-turquesa);
+  box-shadow: 0 24px 60px rgba(10, 25, 66, 0.3);
+  transform: translateY(24px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.28s ease;
+}
+.mum-modal--visible .mum-modal__panel {
+  transform: none;
+  opacity: 1;
+}
+.mum-modal__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 0.75rem;
+}
+.mum-modal__cerrar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mum-suave);
+  color: var(--mum-marino);
+  transition: background-color 0.2s ease;
+}
+.mum-modal__cerrar:hover {
+  background: var(--mum-linea);
+}
+.mum-modal__cerrar:focus-visible {
+  outline: 3px solid var(--mum-turquesa);
+  outline-offset: 2px;
+}
+.mum-modal__cuerpo {
+  overflow-y: auto;
+  padding: 0 1.5rem 1.5rem;
+}
+.mum-modal__seccion + .mum-modal__seccion {
+  margin-top: 1rem;
+}
+.mum-modal__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mum-modal__lista li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.mum-modal__lista li::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--mum-turquesa);
+}
+.mum-modal__cierre {
+  margin-top: 1.25rem !important;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--mum-suave);
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mum-modal,
+  .mum-modal__panel {
+    transition: none;
+  }
+}
