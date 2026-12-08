@@ -24,8 +24,8 @@ function FondoBanda({ foto }) {
   );
 }
 
-/** Cabecera de página con el H1 (un solo H1 por página, RNF02). Admite foto de fondo con velo de color. */
-export default function BandaTitulo({ titulo, texto, color = 'turquesa', foto, children }) {
+/** Cabecera de página con el H1 (un solo H1 por página, RNF02). Admite foto de fondo con velo de color. El pie de foto ya no se muestra. */
+export default function BandaTitulo({ titulo, texto, color = 'turquesa', foto, sinCredito = false, children }) {
   return (
     <header className={`mum-banda mum-banda--${color} position-relative overflow-hidden rounded-5 p-4 p-md-5 my-4 d-flex flex-wrap gap-3 align-items-center justify-content-between`}>
       <FondoBanda foto={foto} />

@@ -11,7 +11,7 @@ import { CLAVES } from '../utils/categorias';
 import { listaDe, mapContenido, mapEspecie, mapGaleria, mapLugar, resolverCategorias } from './mapeoMUM';
 
 const archivos = import.meta.glob('../data/*/*.json');
-const RECURSOS = ['territorio', 'navegacion', 'especies', 'lugares', 'galeria', 'visita', 'app'];
+const RECURSOS = ['territorio', 'navegacion', 'especies', 'lugares', 'galeria', 'visita', 'app', 'normasVisita'];
 const BASE_API = String(import.meta.env.VITE_API_BASE ?? '/api/v1').replace(/\/$/, '');
 const TIEMPO_MAXIMO_MS = 8000;
 const SLUG_VALIDO = /^(?!gestion$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -48,6 +48,7 @@ export function normalizarDatos(d) {
     galeria: { fotos: lista(d.galeria?.fotos), video: d.galeria?.video ?? null },
     visita: d.visita ?? {},
     app: d.app ?? {},
+    normasVisita: d.normasVisita ?? null,
     contenidos: { inicio: lista(d.contenidos?.inicio) },
   };
 }

@@ -19,12 +19,13 @@ describe('Página de ficha de especie (RF03, RN02, RF12, RNF08)', () => {
     expect(screen.queryByText(/Hábitat/)).not.toBeInTheDocument();
   });
 
-  it('muestra el código estable y marca la fuente como pendiente', () => {
+  it('muestra el código estable y no muestra la fila de fuente ni el crédito de la foto', () => {
     fijarDatos({ especies: [ficha] });
     renderEn(ruta('ave-01'), <Especie />, patron);
     expect(screen.getByText('Código de ficha')).toBeInTheDocument();
     expect(screen.getByText('ave-01')).toBeInTheDocument();
-    expect(screen.getByText('Pendiente', { selector: 'td' })).toBeInTheDocument();
+    expect(screen.queryByText('Fuente')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Foto:/)).not.toBeInTheDocument();
   });
 
   it('un identificador inexistente muestra el aviso de página no encontrada', () => {

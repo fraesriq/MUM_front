@@ -28,6 +28,14 @@ describe('NavbarMUM (RF02, RNF08)', () => {
     expect(screen.getByText('Museo de prueba')).toBeInTheDocument();
   });
 
+  it('no muestra el botón destacado ni los enlaces marcados con oculto', () => {
+    const conOculto = [...enlaces, { label: 'Secreto', to: '/secreto', oculto: true }];
+    const cta = { label: 'Visita', to: '/visita', oculto: true };
+    renderEn('/', <NavbarMUM territorio={territorio} enlaces={conOculto} cta={cta} />);
+    expect(screen.queryByRole('link', { name: 'Visita' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Secreto' })).not.toBeInTheDocument();
+  });
+
   it('el botón de menú abre y cierra el panel', () => {
     renderEn('/', <NavbarMUM territorio={territorio} enlaces={enlaces} />);
     const boton = screen.getByRole('button', { name: 'Abrir menú' });
