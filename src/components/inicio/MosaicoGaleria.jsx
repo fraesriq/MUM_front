@@ -12,7 +12,6 @@ export default function MosaicoGaleria({ fotos }) {
       <div className="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
         <div>
           <h2 id="galeria-titulo" className="h2 mb-1">Galería</h2>
-          <p className="text-muted mb-0">Fotografías autorizadas, siempre con su autor.</p>
         </div>
         <Link to="/galeria" className="btn btn-outline-primary rounded-pill">Ver toda la galería</Link>
       </div>

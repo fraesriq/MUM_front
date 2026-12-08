@@ -130,10 +130,19 @@ async function cargarDesdeApi(id) {
     opcional(pedir('/contenidos/aprobados', { seccion: 'inicio', page: 1, limit: 20 }), { items: [] }),
   ]);
 
+  // El listado de lugares puede venir sin fotos (solo el detalle las trae): se completan con el detalle por slug.
+  const lugares = await Promise.all(
+    listaDe(lugaresApi).map(mapLugar).filter(Boolean).map(async (l) => {
+      if (l.fotos?.length) return l;
+      const detalle = await opcional(cargarDetalle('lugar', l.id), null);
+      return detalle ? { ...l, fotos: detalle.fotos ?? [], descripcion: l.descripcion ?? detalle.descripcion } : l;
+    }),
+  );
+
   return normalizarDatos({
     ...local,
     especies: porCategoria.flat().filter(Boolean),
-    lugares: listaDe(lugaresApi).map(mapLugar).filter(Boolean).sort((a, b) => a.orden - b.orden),
+    lugares: lugares.sort((a, b) => a.orden - b.orden),
     galeria: mapGaleria(galeriaApi),
     contenidos: { inicio: listaDe(contenidosApi).map(mapContenido).filter(Boolean).sort((a, b) => a.orden - b.orden) },
   });

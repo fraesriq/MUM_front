@@ -20,7 +20,6 @@ function FondoBanda({ foto }) {
         onError={() => setFalla(true)}
       />
       <span className="mum-banda__velo" aria-hidden="true" />
-      <span className="mum-banda__credito">Foto: {foto.credito || 'crédito pendiente'}</span>
     </>
   );
 }
