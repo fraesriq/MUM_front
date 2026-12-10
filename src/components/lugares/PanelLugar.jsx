@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { CATEGORIAS, rutaEspecie, rutaLugar } from '../../utils/categorias';
 import EnlaceCopiable from '../ui/EnlaceCopiable';
+import ImagenFicha from '../ui/ImagenFicha';
 import Insignia from '../ui/Insignia';
 
 export default function PanelLugar({ lugar, posicion, total, especies, onAnterior, onSiguiente }) {
   if (!lugar) return null;
   return (
     <div className="rounded-5 p-4" style={{ background: 'var(--mum-suave)' }} aria-live="polite">
+      {lugar.fotos?.[0] && <ImagenFicha foto={lugar.fotos[0]} categoria="flora" alt={lugar.nombre} proporcion="3x2" mostrarCredito className="mb-3" sizes="(min-width: 992px) 40vw, 100vw" />}
       <p className="small text-muted mb-1">Lugar {posicion} de {total}</p>
       <h2 className="h4">{lugar.nombre}</h2>
       <Insignia estado={lugar.estado} />

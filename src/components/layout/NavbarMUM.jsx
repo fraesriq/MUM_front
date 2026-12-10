@@ -128,8 +128,10 @@ export default function NavbarMUM({ territorio, enlaces = [], cta, extra }) {
     };
   }, []);
 
-  const validos = (enlaces ?? []).filter((e) => e?.label && (e.to || e.children?.length));
-  const hayMenu = validos.length > 0 || Boolean(cta?.to) || Boolean(extra);
+  // "oculto": true en navegacion.json esconde un enlace o el botón destacado sin borrarlo.
+  const validos = (enlaces ?? []).filter((e) => e?.label && !e.oculto && (e.to || e.children?.length));
+  const mostrarCta = Boolean(cta?.to && cta?.label && !cta?.oculto);
+  const hayMenu = validos.length > 0 || mostrarCta || Boolean(extra);
 
   return (
     <header className="mum-header sticky-top d-print-none">
@@ -180,7 +182,7 @@ export default function NavbarMUM({ territorio, enlaces = [], cta, extra }) {
 
                 {extra && <div className="ms-lg-2 mt-3 mt-lg-0">{extra}</div>}
 
-                {cta?.to && cta?.label && (
+                {mostrarCta && (
                   <Link
                     to={cta.to}
                     className="btn mum-cta rounded-pill ms-lg-3 mt-3 mt-lg-0"

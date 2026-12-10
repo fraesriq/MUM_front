@@ -1,0 +1,34 @@
+{
+  "titulo": "Normas de visita",
+  "intro": "El humedal es el hogar de aves, anfibios, peces y plantas que dependen de la tranquilidad del lugar. Con algunos gestos simples, tu visita ayuda a cuidarlo.",
+  "secciones": [
+    {
+      "titulo": "Durante el recorrido",
+      "items": [
+        "Camina solo por los senderos y miradores habilitados; la orilla y la vegetación son zonas de nidificación.",
+        "Habla en voz baja y evita la música con parlantes: el ruido espanta a las aves.",
+        "Observa a los animales a distancia, idealmente con binoculares o zoom de cámara.",
+        "No alimentes a la fauna: la comida humana la enferma y cambia su comportamiento.",
+        "No recojas plantas, flores, semillas, piedras, huevos ni plumas."
+      ]
+    },
+    {
+      "titulo": "Cuida el agua y el entorno",
+      "items": [
+        "Lleva de vuelta toda tu basura, incluidas colillas y restos de fruta.",
+        "Trae una botella reutilizable y evita plásticos de un solo uso.",
+        "No laves objetos ni arrojes líquidos al agua.",
+        "No hagas fuego ni fumes: la vegetación seca se incendia con facilidad."
+      ]
+    },
+    {
+      "titulo": "Mascotas y convivencia",
+      "items": [
+        "Si vienes con tu perro, mantenlo siempre con correa y recoge sus desechos.",
+        "Respeta a otros visitantes y a quienes hacen observación de aves.",
+        "Si ves un animal herido o un daño en el humedal, avisa a las autoridades o al municipio."
+      ]
+    }
+  ],
+  "cierre": "Llévate solo fotos y deja solo huellas. ¡Gracias por cuidar el humedal!"
+}
