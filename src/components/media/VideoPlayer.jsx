@@ -56,7 +56,6 @@ export default function VideoPlayer({ video, poster, ancho = false, className = 
           {poster?.url && <img src={poster.url} srcSet={poster.srcSet} sizes="(min-width: 992px) 360px, 90vw" alt="" aria-hidden="true" className="position-absolute top-0 start-0 w-100 h-100" style={{ objectFit: 'cover', objectPosition: poster.posicion }} />}
           <span className="position-relative d-flex flex-column gap-1 align-items-center">
             <span className="mum-video__texto rounded-pill px-3 py-1">{falla ? 'El video no está disponible por ahora.' : 'Cargando video…'}</span>
-            {poster?.url && <small className="mum-video__texto rounded-pill px-2">Foto: {poster.credito || 'crédito pendiente'}</small>}
           </span>
         </div>
       )}
