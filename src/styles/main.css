@@ -168,6 +168,72 @@ img {
   outline-color: var(--mum-turquesa);
   color: inherit;
 }
+/* Tarjeta que se abre dentro de la grilla (Aves, Otra fauna, Flora) */
+.mum-tarjeta--boton:focus-within {
+  outline-color: var(--mum-turquesa);
+}
+.mum-tarjeta__abrir {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+.mum-tarjeta__abrir:focus-visible {
+  outline: none;
+}
+/* Por encima del contenido: la animación de entrada crea capas que, si no, tapan el botón. */
+.mum-tarjeta__cerrar {
+  z-index: 3;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  padding: 0.5rem;
+}
+.mum-paginacion__num {
+  min-width: 2.25rem;
+}
+.mum-paginacion .mum-chip:disabled {
+  opacity: 0.4;
+}
+/* Al cambiar de página, las tarjetas nuevas aparecen suave. */
+.mum-grilla__pagina > .col {
+  animation: mum-aparecer 0.4s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mum-grilla__pagina > .col {
+    animation: none;
+  }
+}
+.row > .mum-grilla__abierta {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+}
+.mum-tarjeta--abierta {
+  outline-color: var(--mum-turquesa);
+  height: auto;
+  scroll-margin-top: 6rem;
+}
+/* El contenido aparece suave mientras la tarjeta crece (el crecimiento lo anima GrillaEspecies.jsx). */
+.mum-tarjeta--abierta > * {
+  animation: mum-aparecer 0.45s ease-out 0.12s both;
+}
+@keyframes mum-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mum-tarjeta--abierta > * {
+    animation: none;
+  }
+}
 .mum-imagen {
   background: #e9eff9;
 }
@@ -456,6 +522,13 @@ img {
   opacity: 0.35;
   z-index: 0;
 }
+.mum-video-marco__vacio {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 5;
+  border-radius: 2.2rem;
+  background: rgba(0, 201, 167, 0.12);
+}
 .mum-video-marco .mum-video {
   position: relative;
   z-index: 1;
@@ -655,4 +728,348 @@ img {
 .mum-video__texto {
   background: rgba(10, 25, 66, 0.72);
   font-size: 0.85rem;
+}
+
+/* ---------- Especies destacadas: carrusel por páginas ---------- */
+/* Comportamiento tomado de un carrusel de tarjetas tipo Bootstrap:
+   página cada 4 s, deslizamiento 0,6 s ease-in-out, tarjeta que sube 10 px al pasar el cursor. */
+.mum-destacadas {
+  width: 100%; /* mismo ancho que el resto de la página; el máximo lo da .container */
+}
+.mum-carr {
+  --mum-carr-sep: 1.5rem;
+  --mum-carr-duracion: 0.6s;
+  --mum-carr-acento: linear-gradient(135deg, var(--mum-marino) 0%, var(--mum-turquesa) 100%);
+  position: relative;
+}
+/* El visor se ensancha hacia los lados lo justo para no cortar la sombra de las tarjetas de los bordes. */
+.mum-carr__visor {
+  --mum-carr-aire: 12px;
+  margin-inline: calc(-1 * var(--mum-carr-aire));
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.mum-carr__pista {
+  display: flex;
+  transition: transform var(--mum-carr-duracion) ease-in-out;
+  will-change: transform;
+}
+.mum-carr__pista--sin-transicion { transition: none; }
+/* Cada página ocupa todo el ancho; arriba deja aire para que la tarjeta suba y abajo para su sombra. */
+.mum-carr__pagina {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  gap: var(--mum-carr-sep);
+  padding: 20px var(--mum-carr-aire) 40px;
+}
+@media (min-width: 576px) {
+  .mum-carr__visor { --mum-carr-aire: 30px; }
+}
+.mum-carr__tarjeta {
+  --n: var(--mum-carr-por-pagina, 3);
+  flex: 0 0 calc((100% - (var(--n) - 1) * var(--mum-carr-sep)) / var(--n));
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: all 0.3s;
+}
+/* Barra superior que se despliega desde el centro. */
+.mum-carr__tarjeta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--mum-carr-acento);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.mum-carr__tarjeta:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 50px rgba(0, 201, 167, 0.25);
+  border-color: rgba(0, 201, 167, 0.3);
+}
+.mum-carr__tarjeta:hover::before,
+.mum-carr__tarjeta:focus-within::before { transform: scaleX(1); }
+.mum-carr__tarjeta a { color: inherit; }
+.mum-carr__tarjeta img { -webkit-user-drag: none; }
+
+/* Marco de la foto: 4:3 con borde interior fino. */
+.mum-carr__marco {
+  position: relative;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f5f8f7 0%, var(--mum-suave) 100%);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+.mum-carr__marco::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px solid rgba(0, 201, 167, 0.2);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.mum-carr__marco .mum-imagen { border-radius: 10px !important; }
+.mum-carr__marco .mum-imagen img,
+.mum-carr__marco .mum-imagen__reserva {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.mum-carr__tarjeta:hover .mum-carr__marco img,
+.mum-carr__tarjeta:hover .mum-carr__marco .mum-imagen__reserva { transform: scale(1.05); }
+.mum-carr__titulo {
+  display: block;
+  margin-top: 15px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--mum-marino);
+}
+
+/* Flechas a los lados: círculo de 50 px, crecen 10 % al pasar el cursor. */
+.mum-carr__control {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mum-carr-acento);
+  color: #fff;
+  opacity: 0.8;
+  transform: translateY(-50%);
+  transition: all 0.3s;
+}
+.mum-carr__control:hover,
+.mum-carr__control:focus-visible {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+.mum-carr__control:focus-visible { outline: 3px solid var(--mum-magenta); outline-offset: 2px; }
+.mum-carr__control--prev { left: -20px; }
+.mum-carr__control--next { right: -20px; }
+@media (max-width: 575.98px) {
+  .mum-carr__control { width: 40px; height: 40px; }
+  .mum-carr__control--prev { left: -8px; }
+  .mum-carr__control--next { right: -8px; }
+}
+@media (min-width: 768px) {
+  .mum-carr__control--prev { left: -30px; }
+  .mum-carr__control--next { right: -30px; }
+}
+@media (min-width: 1400px) {
+  .mum-carr__control--prev { left: -70px; }
+  .mum-carr__control--next { right: -70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mum-carr__pista { transition: none; }
+  .mum-carr__tarjeta:hover { transform: none; }
+  .mum-carr__tarjeta:hover .mum-carr__marco img,
+  .mum-carr__tarjeta:hover .mum-carr__marco .mum-imagen__reserva { transform: none; }
+}
+
+/* Flecha circular simple (estilo general). */
+.mum-flecha {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--mum-marino);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mum-marino);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.mum-flecha:hover,
+.mum-flecha:focus-visible {
+  background: var(--mum-marino);
+  color: #fff;
+}
+
+/* ---------- Sobre el museo: foto + tarjetas apiladas ---------- */
+.mum-sobre__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+@media (min-width: 768px) {
+  .mum-sobre__grid { grid-template-columns: 1.1fr 1fr; grid-auto-rows: minmax(440px, auto); }
+  .mum-sobre__grid--una { grid-template-columns: 1fr; }
+}
+/* La foto llena todo el alto de su columna (en móvil conserva su proporción). */
+.mum-sobre__foto { height: 100%; }
+.mum-sobre__foto > .mum-imagen { height: 100%; min-height: 260px; }
+.mum-sobre__foto > .mum-imagen::before { display: none; }
+.mum-sobre__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mum-pilar--fila {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 0 0 1px transparent;
+  transition: transform 0.3s ease-out, background-color 0.3s ease-out, box-shadow 0.3s ease-out, opacity 0.3s ease-out;
+}
+.mum-pilar--fila .mum-pilar__icono {
+  flex-shrink: 0;
+  transition: transform 0.3s ease-out;
+}
+.mum-pilar--fila:hover {
+  transform: translateY(-4px);
+  background: #f3fbf8;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 12px 24px -12px rgba(15, 110, 86, 0.38);
+}
+.mum-pilar--fila:hover .mum-pilar__icono {
+  transform: translateY(-2px) scale(1.04);
+}
+.mum-sobre__lista:hover .mum-pilar--fila:not(:hover) {
+  opacity: 0.8;
+}
+/* Entrada: una tras otra desde la derecha. Antes de verse están ocultas. */
+.mum-sobre__lista:not(.mum-sobre__lista--visto) .mum-pilar--fila { opacity: 0; }
+.mum-sobre__lista--visto .mum-pilar--fila {
+  animation: mum-pilar-entra 0.5s ease-out backwards;
+  animation-delay: calc(var(--i) * 150ms);
+}
+@keyframes mum-pilar-entra {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mum-sobre__lista--visto .mum-pilar--fila { animation: none; }
+  .mum-pilar--fila:hover, .mum-pilar--fila:hover .mum-pilar__icono { transform: none; }
+}
+
+/* ---------- Pop-up Normas de visita (components/inicio/ModalNormasVisita.jsx) ---------- */
+.mum-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(10, 25, 66, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.mum-modal--visible {
+  opacity: 1;
+}
+.mum-modal__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  background: #fff;
+  color: var(--mum-marino);
+  border-radius: 1.25rem;
+  border-top: 6px solid var(--mum-turquesa);
+  box-shadow: 0 24px 60px rgba(10, 25, 66, 0.3);
+  transform: translateY(24px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.28s ease;
+}
+.mum-modal--visible .mum-modal__panel {
+  transform: none;
+  opacity: 1;
+}
+.mum-modal__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 0.75rem;
+}
+.mum-modal__cerrar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mum-suave);
+  color: var(--mum-marino);
+  transition: background-color 0.2s ease;
+}
+.mum-modal__cerrar:hover {
+  background: var(--mum-linea);
+}
+.mum-modal__cerrar:focus-visible {
+  outline: 3px solid var(--mum-turquesa);
+  outline-offset: 2px;
+}
+.mum-modal__cuerpo {
+  overflow-y: auto;
+  padding: 0 1.5rem 1.5rem;
+}
+.mum-modal__seccion + .mum-modal__seccion {
+  margin-top: 1rem;
+}
+.mum-modal__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mum-modal__lista li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.mum-modal__lista li::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--mum-turquesa);
+}
+.mum-modal__cierre {
+  margin-top: 1.25rem !important;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--mum-suave);
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mum-modal,
+  .mum-modal__panel {
+    transition: none;
+  }
 }

@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
@@ -14,11 +15,13 @@ import BloqueVisita from '../components/inicio/BloqueVisita';
 import BandaApp from '../components/inicio/BandaApp';
 import BloqueEditorial from '../components/inicio/BloqueEditorial';
 import FranjaTransparencia from '../components/inicio/FranjaTransparencia';
+import ModalNormasVisita from '../components/inicio/ModalNormasVisita';
 
 /** Portada (RF01). Cada bloque se oculta solo si no tiene datos (RNF08, RF10). */
 export default function Inicio() {
-  const { territorio, especies, lugares, galeria, visita, app, contenidos } = useDatos();
-  const portada = territorio.imagenes?.portada;
+  const { territorio, especies, lugares, galeria, visita, app, contenidos, normasVisita } = useDatos();
+  const [normasAbiertas, setNormasAbiertas] = useState(false);
+  const cerrarNormas = useCallback(() => setNormasAbiertas(false), []);
   useDocumentTitle();
 
   const cuenta = (c) => especies.filter((e) => e.categoria === c).length;
@@ -44,6 +47,11 @@ export default function Inicio() {
               <div className="d-flex flex-wrap gap-2">
                 <Link className="btn btn-primary btn-lg rounded-pill" to="/biodiversidad">Ver biodiversidad</Link>
                 <Link className="btn btn-outline-primary btn-lg rounded-pill" to="/lugares">Ver lugares</Link>
+                {normasVisita && (
+                  <button type="button" className="btn btn-outline-primary btn-lg rounded-pill" aria-haspopup="dialog" onClick={() => setNormasAbiertas(true)}>
+                    Normas de Visita
+                  </button>
+                )}
               </div>
               <dl className="d-flex flex-wrap gap-4 mt-4 mb-0">
                 {lugares.length > 0 && (
@@ -53,20 +61,12 @@ export default function Inicio() {
                 <div className="mum-dato"><dt className="fw-medium">Acceso libre</dt><dd className="small text-muted m-0">sin cuentas ni registro</dd></div>
               </dl>
             </div>
-            {(galeria.video?.src || portada?.url) && (
-              <div className="col-lg-5">
-                <div className="mum-video-marco mx-auto ms-lg-auto">
-                  {galeria.video?.src ? (
-                    <VideoPlayer video={galeria.video} poster={portada} />
-                  ) : (
-                    <ImagenFicha foto={portada} categoria="flora" alt={territorio.nombre} proporcion="4x5" prioridad sizes="(min-width: 992px) 360px, 90vw" className="mum-foto-portada" />
-                  )}
-                </div>
-                <p className="small text-muted text-center mt-2 mb-0">
-                  {galeria.video?.src ? galeria.video.titulo : portada?.credito && `Foto: ${portada.credito}`}
-                </p>
+            <div className={`col-lg-5${galeria.video?.src ? "" : " d-none d-lg-block"}`}>
+              <div className="mum-video-marco mx-auto ms-lg-auto">
+                {galeria.video?.src ? <VideoPlayer video={galeria.video} /> : <div className="mum-video-marco__vacio" aria-hidden="true" />}
               </div>
-            )}
+              {galeria.video?.titulo && <p className="small text-muted text-center mt-2 mb-0">{galeria.video.titulo}</p>}
+            </div>
           </div>
         </div>
         <svg className="mum-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 30S1200 80 1440 36V80H0Z" /></svg>
@@ -87,14 +87,16 @@ export default function Inicio() {
         {territorio.sobre && <Revelar><SeccionSobre sobre={territorio.sobre} foto={territorio.imagenes?.sobre} /></Revelar>}
 
         {destacadas.length > 0 && (
-          <Revelar as="section" aria-labelledby="destacadas-titulo">
+          <Revelar as="section" aria-labelledby="destacadas-titulo" className="mum-destacadas">
             <h2 id="destacadas-titulo" className="h2">Especies destacadas</h2>
             <p className="text-muted">Una muestra del catálogo.</p>
             <CarruselHorizontal etiqueta="Especies destacadas">
               {destacadas.map((e) => (
-                <Link key={e.id} to={rutaEspecie(e)} className="text-decoration-none">
-                  <ImagenFicha foto={e.foto} categoria={e.categoria} alt={e.nombreComun} proporcion="1x1" />
-                  <strong className="d-block mt-2 fw-medium">{e.nombreComun}</strong>
+                <Link key={e.id} to={rutaEspecie(e)} className="d-block text-decoration-none" draggable={false}>
+                  <div className="mum-carr__marco">
+                    <ImagenFicha foto={e.foto} categoria={e.categoria} alt={e.nombreComun} proporcion="4x3" />
+                  </div>
+                  <strong className="mum-carr__titulo">{e.nombreComun}</strong>
                   <small className="text-muted">{CATEGORIAS[e.categoria]?.nombre}</small>
                 </Link>
               ))}
@@ -109,6 +111,8 @@ export default function Inicio() {
         <Revelar><BandaApp app={app} /></Revelar>
         <Revelar><FranjaTransparencia /></Revelar>
       </div>
+
+      <ModalNormasVisita abierto={normasAbiertas} alCerrar={cerrarNormas} normas={normasVisita} />
     </>
   );
 }
