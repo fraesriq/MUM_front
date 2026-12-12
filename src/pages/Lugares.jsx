@@ -79,7 +79,7 @@ export default function Lugares() {
               key={marcado?.id === l.id ? `${l.id}-${marcado.n}` : l.id}
               className={`mum-recorrido__item${marcado?.id === l.id ? ' mum-recorrido__item--marcado' : ''}`}
             >
-              <span className="mum-recorrido__num" aria-hidden="true">{l.orden ?? i + 1}</span>
+              <span className="mum-recorrido__num" aria-hidden="true">{i + 1}</span>
               <div className="mum-recorrido__cuerpo">
                 <Link to={rutaLugar(l)} className="mum-recorrido__nombre">{l.nombre}</Link>
                 {l.ubicacion?.url && (

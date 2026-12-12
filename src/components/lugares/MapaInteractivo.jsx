@@ -9,8 +9,9 @@ export default function MapaInteractivo({ lugares, seleccionadoId, onSeleccionar
         <path d="M0 60C100 90 160 40 260 56S420 30 500 70" style={{ stroke: "var(--mum-celeste)" }} strokeWidth="5" strokeLinecap="round" fill="none" />
       </svg>
       {lugares
-        .filter((l) => l.posicionPlano)
-        .map((l, i) => (
+        .map((l, i) => ({ l, i }))
+        .filter(({ l }) => l.posicionPlano)
+        .map(({ l, i }) => (
           <button
             key={l.id}
             type="button"
@@ -20,7 +21,7 @@ export default function MapaInteractivo({ lugares, seleccionadoId, onSeleccionar
             aria-label={l.nombre}
             onClick={() => onSeleccionar(l.id)}
           >
-            {l.orden ?? i + 1}
+            {i + 1}
           </button>
         ))}
     </div>

@@ -51,7 +51,7 @@ export default function BloqueRecorrido({ lugares }) {
               return (
                 <li key={l.id}>
                   <button type="button" className={`mum-rec-fila${activo ? ' mum-rec-fila--activa' : ''}`} aria-pressed={activo} onClick={() => elegir(l.id, true)}>
-                    <span className="mum-rec-fila__num" aria-hidden="true">{l.orden ?? i + 1}</span>
+                    <span className="mum-rec-fila__num" aria-hidden="true">{i + 1}</span>
                     <span className="mum-rec-fila__nombre">{l.nombre}</span>
                     {hayMapa && (
                       <span className="mum-rec-fila__ver">
