@@ -11,7 +11,8 @@ import './NavbarMUM.css';
  * @param {{nombre?: string, logo?: {src?: string, alt?: string}}} [props.territorio]
  * @param {Array<{label: string, to?: string, end?: boolean,
  *                children?: Array<{label: string, to: string, end?: boolean}>}>} [props.enlaces]
- * @param {{label: string, to: string}} [props.cta]  Botón destacado (ej. "Visita")
+ * @param {{label: string, to: string, oculto?: boolean}} [props.cta]  Botón destacado (ej. "Visita").
+ *        Con "oculto": true en navegacion.json el botón no se muestra (la página sigue existiendo).
  * @param {import('react').ReactNode} [props.extra]  Elemento extra antes del botón (ej. buscador)
  */
 const coincide = (pathname, to) => pathname === to || pathname.startsWith(`${to}/`);
@@ -129,7 +130,8 @@ export default function NavbarMUM({ territorio, enlaces = [], cta, extra }) {
   }, []);
 
   const validos = (enlaces ?? []).filter((e) => e?.label && (e.to || e.children?.length));
-  const hayMenu = validos.length > 0 || Boolean(cta?.to) || Boolean(extra);
+  const mostrarCta = Boolean(cta?.to && cta?.label) && !cta?.oculto;
+  const hayMenu = validos.length > 0 || mostrarCta || Boolean(extra);
 
   return (
     <header className="mum-header sticky-top d-print-none">
@@ -180,7 +182,7 @@ export default function NavbarMUM({ territorio, enlaces = [], cta, extra }) {
 
                 {extra && <div className="ms-lg-2 mt-3 mt-lg-0">{extra}</div>}
 
-                {cta?.to && cta?.label && (
+                {mostrarCta && (
                   <Link
                     to={cta.to}
                     className="btn mum-cta rounded-pill ms-lg-3 mt-3 mt-lg-0"

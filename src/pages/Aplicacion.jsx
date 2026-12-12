@@ -1,9 +1,8 @@
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import BandaTitulo from '../components/ui/BandaTitulo';
-import BotonTienda from '../components/ui/BotonTienda';
 
-/** Aplicación móvil (RF07). */
+/** Aplicación móvil (RF07). La app está en desarrollo: solo se muestra el aviso, sin botones de tienda (RN06). */
 export default function Aplicacion() {
   const { app } = useDatos();
   useDocumentTitle('Aplicación móvil');
@@ -24,10 +23,6 @@ export default function Aplicacion() {
           ))}
         </div>
       )}
-      <div className="d-flex flex-wrap gap-3">
-        <BotonTienda nombre="Android" url={app.android} />
-        <BotonTienda nombre="iOS" url={app.ios} />
-      </div>
     </div>
   );
 }
