@@ -69,9 +69,6 @@ export default function BloqueRecorrido({ lugares }) {
           <div className="mum-rec-tarjeta" ref={tarjeta}>
             {hayMapa && (
               <div className="mum-rec-tarjeta__mapa position-relative">
-                <span className="mum-rec-tarjeta__etiqueta">
-                  <span aria-hidden="true" className="mum-rec-tarjeta__punto" /> Mapa interactivo
-                </span>
                 <MapaSatelital
                   compacto
                   acercar
