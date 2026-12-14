@@ -1,6 +1,6 @@
 /**
  * Coordenadas de la tabla `coordenada` de la base de datos (id 1 a 8).
- * PROVISORIO: se asignan al lugar por su orden (1 a 8) mientras la API no entregue latitud/longitud
+ * PROVISORIO: se asignan al lugar por su posición en la lista (1 a 8) mientras la API no entregue latitud/longitud
  * por lugar. Cuando la API las traiga, ubicacion de cada lugar manda y esta lista deja de usarse.
  * Debe confirmarse con backend qué coordenada corresponde a cada lugar.
  */
@@ -20,5 +20,5 @@ export function coordenadaDe(lugar, indice = 0) {
   if (lugar?.ubicacion && Number.isFinite(lugar.ubicacion.lat) && Number.isFinite(lugar.ubicacion.lng)) {
     return { lat: lugar.ubicacion.lat, lng: lugar.ubicacion.lng };
   }
-  return COORDENADAS_POR_ORDEN[lugar?.orden ?? indice + 1] ?? null;
+  return COORDENADAS_POR_ORDEN[indice + 1] ?? null;
 }

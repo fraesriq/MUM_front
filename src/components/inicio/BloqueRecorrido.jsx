@@ -51,7 +51,7 @@ export default function BloqueRecorrido({ lugares }) {
               return (
                 <li key={l.id}>
                   <button type="button" className={`mum-rec-fila${activo ? ' mum-rec-fila--activa' : ''}`} aria-pressed={activo} onClick={() => elegir(l.id, true)}>
-                    <span className="mum-rec-fila__num" aria-hidden="true">{l.orden ?? i + 1}</span>
+                    <span className="mum-rec-fila__num" aria-hidden="true">{i + 1}</span>
                     <span className="mum-rec-fila__nombre">{l.nombre}</span>
                     {hayMapa && (
                       <span className="mum-rec-fila__ver">
@@ -69,9 +69,6 @@ export default function BloqueRecorrido({ lugares }) {
           <div className="mum-rec-tarjeta" ref={tarjeta}>
             {hayMapa && (
               <div className="mum-rec-tarjeta__mapa position-relative">
-                <span className="mum-rec-tarjeta__etiqueta">
-                  <span aria-hidden="true" className="mum-rec-tarjeta__punto" /> Mapa interactivo
-                </span>
                 <MapaSatelital
                   compacto
                   acercar

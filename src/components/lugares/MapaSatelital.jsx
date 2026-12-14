@@ -50,7 +50,7 @@ export default function MapaSatelital({ lugares, seleccionadoId, onSeleccionar, 
   alSeleccionar.current = onSeleccionar;
 
   const puntos = lugares
-    .map((l, i) => ({ id: l.id, nombre: l.nombre, numero: l.orden ?? i + 1, c: coordenadaDe(l, i) }))
+    .map((l, i) => ({ id: l.id, nombre: l.nombre, numero: i + 1, c: coordenadaDe(l, i) }))
     .filter((p) => p.c);
   const clave = puntos.map((p) => `${p.id}:${p.c.lat},${p.c.lng}`).join('|');
 
