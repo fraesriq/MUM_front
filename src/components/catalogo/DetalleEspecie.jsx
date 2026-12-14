@@ -22,13 +22,12 @@ export default function DetalleEspecie({ ficha: e, cargando, error, noDisponible
     ['Código de ficha', e.id],
     ['Nombre científico', e.nombreCientifico && <em>{e.nombreCientifico}</em>],
     ...(e.atributos ?? []).filter((a) => a?.k && a?.v).map((a) => [a.k, a.v]),
-    ['Fuente', e.fuente || 'Pendiente'],
   ].filter(([, v]) => Boolean(v));
 
   return (
     <div className="row g-4">
       <div className="col-md-5">
-        <ImagenFicha foto={e.foto} categoria={e.categoria} alt={e.nombreComun} mostrarCredito />
+        <ImagenFicha foto={e.foto} categoria={e.categoria} alt={e.nombreComun} />
       </div>
       <div className="col-md-7">
         <Titulo className="h2" id={idTitulo} tabIndex={idTitulo ? -1 : undefined}>{e.nombreComun}</Titulo>

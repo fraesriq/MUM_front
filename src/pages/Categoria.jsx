@@ -24,7 +24,7 @@ export default function Categoria({ categoria }) {
           </NavLink>
         ))}
       </nav>
-      <GrillaEspecies especies={delaCategoria} expandible textoVacio="Aún no hay fichas en esta categoría." />
+      <GrillaEspecies especies={delaCategoria} expandible porPagina={8} textoVacio="Aún no hay fichas en esta categoría." />
     </div>
   );
 }

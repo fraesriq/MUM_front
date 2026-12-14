@@ -130,4 +130,17 @@ describe('Modo API (Catálogo MUM v1 vía proxy)', () => {
     expect(e.foto.url).toBe('https://f.example/g.jpg');
     expect(e.foto.urlVence).toBeGreaterThan(Date.now());
   });
+
+  it('si el listado de lugares viene sin fotos, las toma del detalle por slug', async () => {
+    const mapa = {
+      ...respuestas,
+      '/api/v1/lugares': [{ slug: 'poza-del-8', nombre: 'Poza del 8', orden: 1, latitud: null, longitud: null }],
+      '/api/v1/lugares/poza-del-8': { slug: 'poza-del-8', nombre: 'Poza del 8', descripcion: 'Una poza', archivos: [{ id_archivo: 7, tipo: 'foto', url: 'https://f.example/poza.jpg', url_expires_in: 3600, es_portada_lugar: 1, texto_alt: 'Poza' }] },
+    };
+    vi.stubGlobal('fetch', falso(mapa));
+    const api = await cargarModuloConApi();
+    const d = await api.cargarHumedal('mayaca');
+    expect(d.lugares[0].fotos[0].url).toBe('https://f.example/poza.jpg');
+    expect(d.lugares[0].descripcion).toBe('Una poza');
+  });
 });

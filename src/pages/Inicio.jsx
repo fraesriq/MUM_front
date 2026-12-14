@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
@@ -14,10 +15,13 @@ import BloqueVisita from '../components/inicio/BloqueVisita';
 import BandaApp from '../components/inicio/BandaApp';
 import BloqueEditorial from '../components/inicio/BloqueEditorial';
 import FranjaTransparencia from '../components/inicio/FranjaTransparencia';
+import ModalNormasVisita from '../components/inicio/ModalNormasVisita';
 
 /** Portada (RF01). Cada bloque se oculta solo si no tiene datos (RNF08, RF10). */
 export default function Inicio() {
-  const { territorio, especies, lugares, galeria, visita, app, contenidos } = useDatos();
+  const { territorio, especies, lugares, galeria, visita, app, contenidos, normasVisita } = useDatos();
+  const [normasAbiertas, setNormasAbiertas] = useState(false);
+  const cerrarNormas = useCallback(() => setNormasAbiertas(false), []);
   useDocumentTitle();
 
   const cuenta = (c) => especies.filter((e) => e.categoria === c).length;
@@ -43,6 +47,11 @@ export default function Inicio() {
               <div className="d-flex flex-wrap gap-2">
                 <Link className="btn btn-primary btn-lg rounded-pill" to="/biodiversidad">Ver biodiversidad</Link>
                 <Link className="btn btn-outline-primary btn-lg rounded-pill" to="/lugares">Ver lugares</Link>
+                {normasVisita && (
+                  <button type="button" className="btn btn-outline-primary btn-lg rounded-pill" aria-haspopup="dialog" onClick={() => setNormasAbiertas(true)}>
+                    Normas de Visita
+                  </button>
+                )}
               </div>
               <dl className="d-flex flex-wrap gap-4 mt-4 mb-0">
                 {lugares.length > 0 && (
@@ -102,6 +111,8 @@ export default function Inicio() {
         <Revelar><BandaApp app={app} /></Revelar>
         <Revelar><FranjaTransparencia /></Revelar>
       </div>
+
+      <ModalNormasVisita abierto={normasAbiertas} alCerrar={cerrarNormas} normas={normasVisita} />
     </>
   );
 }

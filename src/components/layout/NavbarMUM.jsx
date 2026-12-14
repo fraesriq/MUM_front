@@ -129,8 +129,9 @@ export default function NavbarMUM({ territorio, enlaces = [], cta, extra }) {
     };
   }, []);
 
-  const validos = (enlaces ?? []).filter((e) => e?.label && (e.to || e.children?.length));
-  const mostrarCta = Boolean(cta?.to && cta?.label) && !cta?.oculto;
+  // "oculto": true en navegacion.json esconde un enlace o el botón destacado sin borrarlo.
+  const validos = (enlaces ?? []).filter((e) => e?.label && !e.oculto && (e.to || e.children?.length));
+  const mostrarCta = Boolean(cta?.to && cta?.label && !cta?.oculto);
   const hayMenu = validos.length > 0 || mostrarCta || Boolean(extra);
 
   return (

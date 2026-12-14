@@ -11,7 +11,7 @@ import { CLAVES } from '../utils/categorias';
 import { listaDe, mapContenido, mapEspecie, mapGaleria, mapLugar, resolverCategorias } from './mapeoMUM';
 
 const archivos = import.meta.glob('../data/*/*.json');
-const RECURSOS = ['territorio', 'navegacion', 'especies', 'lugares', 'galeria', 'visita', 'app'];
+const RECURSOS = ['territorio', 'navegacion', 'especies', 'lugares', 'galeria', 'visita', 'app', 'normasVisita'];
 const BASE_API = String(import.meta.env.VITE_API_BASE ?? '/api/v1').replace(/\/$/, '');
 const TIEMPO_MAXIMO_MS = 8000;
 const SLUG_VALIDO = /^(?!gestion$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -48,6 +48,7 @@ export function normalizarDatos(d) {
     galeria: { fotos: lista(d.galeria?.fotos), video: d.galeria?.video ?? null },
     visita: d.visita ?? {},
     app: d.app ?? {},
+    normasVisita: d.normasVisita ?? null,
     contenidos: { inicio: lista(d.contenidos?.inicio) },
   };
 }
@@ -130,10 +131,19 @@ async function cargarDesdeApi(id) {
     opcional(pedir('/contenidos/aprobados', { seccion: 'inicio', page: 1, limit: 20 }), { items: [] }),
   ]);
 
+  // El listado de lugares puede venir sin fotos (solo el detalle las trae): se completan con el detalle por slug.
+  const lugares = await Promise.all(
+    listaDe(lugaresApi).map(mapLugar).filter(Boolean).map(async (l) => {
+      if (l.fotos?.length) return l;
+      const detalle = await opcional(cargarDetalle('lugar', l.id), null);
+      return detalle ? { ...l, fotos: detalle.fotos ?? [], descripcion: l.descripcion ?? detalle.descripcion } : l;
+    }),
+  );
+
   return normalizarDatos({
     ...local,
     especies: porCategoria.flat().filter(Boolean),
-    lugares: listaDe(lugaresApi).map(mapLugar).filter(Boolean).sort((a, b) => a.orden - b.orden),
+    lugares: lugares.sort((a, b) => a.orden - b.orden),
     galeria: mapGaleria(galeriaApi),
     contenidos: { inicio: listaDe(contenidosApi).map(mapContenido).filter(Boolean).sort((a, b) => a.orden - b.orden) },
   });
