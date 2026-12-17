@@ -14,7 +14,6 @@ import MosaicoGaleria from '../components/inicio/MosaicoGaleria';
 import BloqueVisita from '../components/inicio/BloqueVisita';
 import BandaApp from '../components/inicio/BandaApp';
 import BloqueEditorial from '../components/inicio/BloqueEditorial';
-import FranjaTransparencia from '../components/inicio/FranjaTransparencia';
 import ModalNormasVisita from '../components/inicio/ModalNormasVisita';
 
 /** Portada (RF01). Cada bloque se oculta solo si no tiene datos (RNF08, RF10). */
@@ -109,7 +108,6 @@ export default function Inicio() {
         <Revelar><MosaicoGaleria fotos={galeria.fotos} /></Revelar>
         <Revelar><BloqueVisita visita={visita} /></Revelar>
         <Revelar><BandaApp app={app} /></Revelar>
-        <Revelar><FranjaTransparencia /></Revelar>
       </div>
 
       <ModalNormasVisita abierto={normasAbiertas} alCerrar={cerrarNormas} normas={normasVisita} />

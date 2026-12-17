@@ -32,10 +32,6 @@
       "to": "/lugares"
     },
     {
-      "label": "Galería",
-      "to": "/galeria"
-    },
-    {
       "label": "Aplicación",
       "to": "/aplicacion"
     }

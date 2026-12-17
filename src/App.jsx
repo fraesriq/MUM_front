@@ -12,7 +12,6 @@ import Lugar from './pages/Lugar';
 import Galeria from './pages/Galeria';
 import Aplicacion from './pages/Aplicacion';
 import Visita from './pages/Visita';
-import Creditos from './pages/Creditos';
 import Privacidad from './pages/Privacidad';
 import NoEncontrada from './pages/NoEncontrada';
 import AdminLayout from './components/admin/AdminLayout';
@@ -48,7 +47,6 @@ function Rutas() {
           <Route path="galeria" element={<Galeria />} />
           <Route path="aplicacion" element={<Aplicacion />} />
           <Route path="visita" element={<Visita />} />
-          <Route path="creditos" element={<Creditos />} />
           <Route path="privacidad" element={<Privacidad />} />
           <Route path="*" element={<NoEncontrada />} />
         </Route>

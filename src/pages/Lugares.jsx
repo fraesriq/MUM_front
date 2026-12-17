@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { rutaLugar } from '../utils/categorias';
@@ -16,6 +16,13 @@ export default function Lugares() {
   const foto = territorio.imagenes?.bandas?.lugares;
   useDocumentTitle('Lugares');
   const [seleccionado, setSeleccionado] = useState(lugares[0]?.id);
+  const { hash } = useLocation();
+  // Enlace directo al mapa (/lugares#mapa), por ejemplo desde el footer.
+  useEffect(() => {
+    if (hash !== '#mapa') return;
+    const quieto = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('mapa')?.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+  }, [hash, lugares.length]);
   // Tarjeta del recorrido que se resalta un momento al tocar su número en el mapa.
   const [marcado, setMarcado] = useState(null);
   const temporizador = useRef(null);
@@ -47,7 +54,7 @@ export default function Lugares() {
     <div className="container pb-5">
       <BandaTitulo titulo="Lugares de interés" texto={`${lugares.length} sectores del humedal.`} color="celeste" foto={foto} />
 
-      <section className="mum-mapa-seccion rounded-5 p-4 p-lg-5 d-print-none" aria-labelledby="mapa-titulo">
+      <section id="mapa" className="mum-mapa-seccion rounded-5 p-4 p-lg-5 d-print-none" aria-labelledby="mapa-titulo">
         <h2 id="mapa-titulo" className="h1 mb-2">Mapa interactivo</h2>
         <p className="mum-mapa-seccion__sub mb-4">Toca un punto para ver el lugar y las especies que se pueden encontrar.</p>
         <div className="row g-4 align-items-start">

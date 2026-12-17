@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import ImagenFicha from '../ui/ImagenFicha';
 
 const ilustracion = (c) => (c === 'paisaje' ? 'flora' : c);
@@ -13,13 +12,12 @@ export default function MosaicoGaleria({ fotos }) {
         <div>
           <h2 id="galeria-titulo" className="h2 mb-1">Galería</h2>
         </div>
-        <Link to="/galeria" className="btn btn-outline-primary rounded-pill">Ver toda la galería</Link>
       </div>
       <div className="mum-mosaico">
         {lista.map((f, i) => (
-          <Link key={f.id ?? i} to="/galeria" className={`mum-mosaico__item${i === 0 ? ' mum-mosaico__item--grande' : ''} rounded-4 overflow-hidden`} aria-label={`Abrir galería: ${f.alt ?? 'foto del humedal'}`}>
+          <div key={f.id ?? i} className={`mum-mosaico__item${i === 0 ? ' mum-mosaico__item--grande' : ''} rounded-4 overflow-hidden`}>
             <ImagenFicha foto={f} categoria={ilustracion(f.categoria)} alt={f.alt ?? 'Foto del humedal'} proporcion="1x1" className="h-100" />
-          </Link>
+          </div>
         ))}
       </div>
     </section>

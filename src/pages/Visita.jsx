@@ -2,7 +2,6 @@ import { useDatos } from '../context/DatosContext';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import BandaTitulo from '../components/ui/BandaTitulo';
 import EstadoVacio from '../components/ui/EstadoVacio';
-import Insignia from '../components/ui/Insignia';
 
 /** Información para visitantes (RF08). Recomendaciones vigentes separadas de la historia. */
 export default function Visita() {
@@ -11,13 +10,10 @@ export default function Visita() {
   const recomendaciones = visita.recomendaciones ?? [];
   const si = visita.normas?.si ?? [];
   const no = visita.normas?.no ?? [];
-  const canales = (visita.canales ?? []).filter((c) => c?.nombre && c?.url);
 
   return (
     <div className="container pb-5">
-      <BandaTitulo titulo="Información para visitantes" color="turquesa" foto={territorio.imagenes?.bandas?.visita}>
-        <Insignia estado={visita.estado} texto="Pendiente de aprobación" />
-      </BandaTitulo>
+      <BandaTitulo titulo="Información para visitantes" color="turquesa" foto={territorio.imagenes?.bandas?.visita} />
 
       <section className="mb-5">
         <h2 className="h4">Recomendaciones actuales</h2>
@@ -59,15 +55,6 @@ export default function Visita() {
           <p>{visita.historia}</p>
         </section>
       )}
-
-      <section>
-        <h2 className="h4">Canales oficiales</h2>
-        {canales.length ? (
-          <ul>{canales.map((c) => <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer">{c.nombre}</a></li>)}</ul>
-        ) : (
-          <EstadoVacio titulo="Canales oficiales por confirmar." />
-        )}
-      </section>
     </div>
   );
 }
